@@ -1,4 +1,4 @@
-// Profesyonel İstanbul Harita Modülü (Katman Seçici + Kümeleme + Mesafe + Canlı Liste)
+﻿// Profesyonel İstanbul Harita Modülü (Katman Seçici + Kümeleme + Mesafe + Canlı Liste)
 
 (function () {
   let map = null;
@@ -474,7 +474,7 @@
           : `<span style="color:#c99a2e;font-weight:700;">${window.AppI18n ? window.AppI18n.t("mapStatusUnvisited") : "○ Keşfedilmedi"}</span>`;
 
         const imgBlock = place.image
-          ? `<img src="${place.image}" alt="${tPlace.name}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block;" onerror="this.style.display='none'"/>`
+          ? `<img src="${place.image}" alt="${tPlace.name}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block;" onerror="if(!this.dataset.fb&&this.src.indexOf('assets/places/')!==-1){this.dataset.fb='1';this.src=this.src.replace('assets/places/','');}else{this.style.display='none';}"/>`
           : "";
 
         const detailBtnTxt = window.AppI18n ? window.AppI18n.t("mapDetailPhotoBtn") : "Detay & Fotoğraf";

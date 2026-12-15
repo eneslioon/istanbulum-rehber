@@ -1,4 +1,4 @@
-// İstanbul Keşif Rehberi — Arayüz & Etkileşim Modülü
+﻿// İstanbul Keşif Rehberi — Arayüz & Etkileşim Modülü
 
 (function () {
   function escapeHtml(str) {
@@ -235,7 +235,7 @@
         const photosCount = window.AppStore.getPhotos(p.id).length;
 
         const coverHtml = p.image
-          ? `<div class="place-card-cover"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
+          ? `<div class="place-card-cover"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="if(!this.dataset.fb&&this.src.indexOf('assets/places/')!==-1){this.dataset.fb='1';this.src=this.src.replace('assets/places/','');}else{this.parentElement.style.display='none';}" /></div>`
           : "";
 
         return `
@@ -558,7 +558,7 @@
 
       const modalHeroImg = p.image
         ? `<div class="modal-hero-img-wrap">
-            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.style.display='none'" />
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="if(!this.dataset.fb&&this.src.indexOf('assets/places/')!==-1){this.dataset.fb='1';this.src=this.src.replace('assets/places/','');}else{this.parentElement.style.display='none';}" />
             <span class="modal-img-credit">📷 ${escapeHtml(p.imageSource || "Wikimedia Commons")}</span>
           </div>`
         : "";
