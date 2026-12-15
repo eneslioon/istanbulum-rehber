@@ -1,0 +1,797 @@
+﻿{
+    "maltepe-bakireler-aniti":  {
+                                    "title":  "Bakireler Anıtı",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/maltepe-bakireler-aniti.jpg"
+                                },
+    "beyoglu-masumiyet-muzesi":  {
+                                     "title":  "Masumiyet Müzesi (müze)",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/beyoglu-masumiyet-muzesi.jpg"
+                                 },
+    "sisli-ataturk-muzesi":  {
+                                 "title":  "Atatürk Müzesi (İstanbul)",
+                                 "source":  "tr.wikipedia.org",
+                                 "image":  "assets/places/sisli-ataturk-muzesi.jpg"
+                             },
+    "fatih-beyazit-kutuphane":  {
+                                    "title":  "Beyazıt Devlet Kütüphanesi",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/fatih-beyazit-kutuphane.jpg"
+                                },
+    "eyup-guvec-kahve":  {
+                             "title":  "File:Eyup Sultan Cami - panoramio.jpg",
+                             "source":  "Wikimedia Commons",
+                             "image":  "assets/places/eyup-guvec-kahve.jpg"
+                         },
+    "kartal-aydos-ormani":  {
+                                "title":  "Aydos Ormanı",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/kartal-aydos-ormani.jpg"
+                            },
+    "uskudar-nevmekan":  {
+                             "title":  "Glavany Köşkü",
+                             "source":  "tr.wikipedia.org",
+                             "image":  "assets/places/uskudar-nevmekan.jpg"
+                         },
+    "fatih-islam-bilim-muzesi":  {
+                                     "title":  "İslam Bilim ve Teknoloji Tarihi Müzesi",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/fatih-islam-bilim-muzesi.jpg"
+                                 },
+    "beyoglu-st-antuan":  {
+                              "title":  "St. Antuan Katolik Kilisesi",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/beyoglu-st-antuan.jpg"
+                          },
+    "umraniye-alemdag-caddesi":  {
+                                     "title":  "File:Umraniye central mosque.jpg",
+                                     "source":  "Wikimedia Commons",
+                                     "image":  "assets/places/umraniye-alemdag-caddesi.jpg"
+                                 },
+    "fatih-gulhane":  {
+                          "title":  "Gülhane Parkı",
+                          "source":  "tr.wikipedia.org",
+                          "image":  "assets/places/fatih-gulhane.jpg"
+                      },
+    "eyup-pierre-loti":  {
+                             "title":  "Pierre Loti Tepesi",
+                             "source":  "tr.wikipedia.org",
+                             "image":  "assets/places/eyup-pierre-loti.jpg"
+                         },
+    "eyup-cülus-yolu":  {
+                            "title":  "File:Sultan Reşad Türbesi Interior in 2015 5091.jpg",
+                            "source":  "Wikimedia Commons",
+                            "image":  "assets/places/eyup-culus-yolu.jpg"
+                        },
+    "tuzla-icmeleri-kaplicalari":  {
+                                       "title":  "File:Tuzla Evleri - panoramio.jpg",
+                                       "source":  "Wikimedia Commons",
+                                       "image":  "assets/places/tuzla-icmeleri-kaplicalari.jpg"
+                                   },
+    "fatih-kapalicarsi-misir":  {
+                                    "title":  "Kapalıçarşı",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/fatih-kapalicarsi-misir.jpg"
+                                },
+    "bagcilar-gunesli-basin-ekspres":  {
+                                           "title":  "Bağcılar",
+                                           "source":  "tr.wikipedia.org",
+                                           "image":  "assets/places/bagcilar-gunesli-basin-ekspres.jpg"
+                                       },
+    "adalar-burgazada-sait-faik":  {
+                                       "title":  "Sait Faik Abasıyanık Müzesi",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/adalar-burgazada-sait-faik.jpg"
+                                   },
+    "avcilar-marmara-caddesi-sahil":  {
+                                          "title":  "File:Avcılar Coastal Park 02.jpg",
+                                          "source":  "Wikimedia Commons",
+                                          "image":  "assets/places/avcilar-marmara-caddesi-sahil.jpg"
+                                      },
+    "silivri-kordon":  {
+                           "title":  "File:Balıkçılar... - panoramio.jpg",
+                           "source":  "Wikimedia Commons",
+                           "image":  "assets/places/silivri-kordon.jpg"
+                       },
+    "sile-bezi-carsi-agva":  {
+                                 "title":  "File:Istanbul sile agva - panoramio.jpg",
+                                 "source":  "Wikimedia Commons",
+                                 "image":  "assets/places/sile-bezi-carsi-agva.jpg"
+                             },
+    "adalar-aya-yorgi":  {
+                             "title":  "File:Aya Yorgi Manastırı (Büyükada)",
+                             "source":  "Wikimedia Commons",
+                             "image":  "assets/places/adalar-aya-yorgi.jpg"
+                         },
+    "catalca-cilingoz-flamingo":  {
+                                      "title":  "Çilingoz Tabiat Parkı",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/catalca-cilingoz-flamingo.jpg"
+                                  },
+    "uskudar-kuzguncuk":  {
+                              "title":  "Kuzguncuk",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/uskudar-kuzguncuk.jpg"
+                          },
+    "kucukcekmece-soguksu-muze":  {
+                                      "title":  "Küçükçekmece",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/kucukcekmece-soguksu-muze.jpg"
+                                  },
+    "sariyer-yenikoy-tarabya":  {
+                                    "title":  "Yeniköy, Sarıyer",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/sariyer-yenikoy-tarabya.jpg"
+                                },
+    "adalar-cankaya-caddesi":  {
+                                   "title":  "File:Mizzi Köşkü (Çankaya Caddesi, Büyükada)",
+                                   "source":  "Wikimedia Commons",
+                                   "image":  "assets/places/adalar-cankaya-caddesi.jpg"
+                               },
+    "sisli-tesvikiye-camii":  {
+                                  "title":  "Teşvikiye Camii",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/sisli-tesvikiye-camii.jpg"
+                              },
+    "fatih-balat-sokak":  {
+                              "title":  "Balat, Fatih",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/fatih-balat-sokak.jpg"
+                          },
+    "beyoglu-miniaturk":  {
+                              "title":  "Miniatürk",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/beyoglu-miniaturk.jpg"
+                          },
+    "beykoz-riva-poyrazkoy":  {
+                                  "title":  "Riva Kalesi",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/beykoz-riva-poyrazkoy.jpg"
+                              },
+    "tuzla-viaport-akvaryum":  {
+                                   "title":  "File:TUZLA - panoramio (1).jpg",
+                                   "source":  "Wikimedia Commons",
+                                   "image":  "assets/places/tuzla-viaport-akvaryum.jpg"
+                               },
+    "kadikoy-tarihi-moda-iskelesi":  {
+                                         "title":  "Moda İskelesi",
+                                         "source":  "tr.wikipedia.org",
+                                         "image":  "assets/places/kadikoy-tarihi-moda-iskelesi.jpg"
+                                     },
+    "karakoy-istanbul-modern":  {
+                                    "title":  "İstanbul Modern",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/karakoy-istanbul-modern.jpg"
+                                },
+    "sisli-macka-parki":  {
+                              "title":  "Maçka Demokrasi Parkı",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/sisli-macka-parki.jpg"
+                          },
+    "atasehir-metropol-dasdas":  {
+                                     "title":  "Metropol İstanbul",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/atasehir-metropol-dasdas.jpg"
+                                 },
+    "sariyer-rumeli-hisari":  {
+                                  "title":  "Rumeli Hisarı",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/sariyer-rumeli-hisari.jpg"
+                              },
+    "silivri-kale-parki":  {
+                               "title":  "Silivri Kalepark",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/silivri-kale-parki.jpg"
+                           },
+    "beykoz-kundura":  {
+                           "title":  "Beykoz Kundura",
+                           "source":  "tr.wikipedia.org",
+                           "image":  "assets/places/beykoz-kundura.jpg"
+                       },
+    "uskudar-beylerbeyi-sarayi":  {
+                                      "title":  "Beylerbeyi Sarayı",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/uskudar-beylerbeyi-sarayi.jpg"
+                                  },
+    "besiktas-asiyan-muzesi":  {
+                                   "title":  "Aşiyan Müzesi",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/besiktas-asiyan-muzesi.jpg"
+                               },
+    "uskudar-kanaat-cengelkoy":  {
+                                     "title":  "Kanaat Lokantası",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/uskudar-kanaat-cengelkoy.jpg"
+                                 },
+    "adalar-muze":  {
+                        "title":  "Adalar Müzesi",
+                        "source":  "tr.wikipedia.org",
+                        "image":  "assets/places/adalar-muze.jpg"
+                    },
+    "fatih-yerebatan-sarnici":  {
+                                    "title":  "Yerebatan Sarnıcı",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/fatih-yerebatan-sarnici.jpg"
+                                },
+    "eyupsultan-kemerburgaz-maglova":  {
+                                           "title":  "Mağlova Kemeri",
+                                           "source":  "tr.wikipedia.org",
+                                           "image":  "assets/places/eyupsultan-kemerburgaz-maglova.jpg"
+                                       },
+    "atasehir-ngbb-botanik":  {
+                                  "title":  "Nezahat Gökyiğit Botanik Bahçesi",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/atasehir-ngbb-botanik.jpg"
+                              },
+    "kadikoy-moda-sahili":  {
+                                "title":  "Yoğurtçu Parkı",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/kadikoy-moda-sahili.jpg"
+                            },
+    "besiktas-yildiz-parki":  {
+                                  "title":  "Yıldız Parkı",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/besiktas-yildiz-parki.jpg"
+                              },
+    "uskudar-semsi-pasa-camii":  {
+                                     "title":  "Şemsi Paşa Camii",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/uskudar-semsi-pasa-camii.jpg"
+                                 },
+    "karakoy-salt-galata":  {
+                                "title":  "SALT",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/karakoy-salt-galata.jpg"
+                            },
+    "beyoglu-rahmi-koc":  {
+                              "title":  "Rahmi M. Koç Müzesi",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/beyoglu-rahmi-koc.jpg"
+                          },
+    "kagithane-kutuphane":  {
+                                "title":  "File:Sadabad Tiyatrosu - panoramio.jpg",
+                                "source":  "Wikimedia Commons",
+                                "image":  "assets/places/kagithane-kutuphane.jpg"
+                            },
+    "sariyer-belgrad-ormani":  {
+                                   "title":  "Belgrad Ormanı",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/sariyer-belgrad-ormani.jpg"
+                               },
+    "galata-kulesi":  {
+                          "title":  "Galata Kulesi",
+                          "source":  "tr.wikipedia.org",
+                          "image":  "assets/places/galata-kulesi.jpg"
+                      },
+    "beylikduzu-yasam-vadisi":  {
+                                    "title":  "Yaşam Vadisi",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/beylikduzu-yasam-vadisi.jpg"
+                                },
+    "uskudar-kiz-kulesi":  {
+                               "title":  "Kız Kulesi",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/uskudar-kiz-kulesi.jpg"
+                           },
+    "kartal-aydos-kalesi":  {
+                                "title":  "Aydos Kalesi",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/kartal-aydos-kalesi.jpg"
+                            },
+    "fatih-sultanahmet-camii":  {
+                                    "title":  "Sultanahmet Camii",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/fatih-sultanahmet-camii.jpg"
+                                },
+    "beykoz-yoros-yusa":  {
+                              "title":  "Yoros Kalesi",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/beykoz-yoros-yusa.jpg"
+                          },
+    "arnavutkoy-hadimkoy-istasyon":  {
+                                         "title":  "File:Hadımköy Hospital, entrance.jpg",
+                                         "source":  "Wikimedia Commons",
+                                         "image":  "assets/places/arnavutkoy-hadimkoy-istasyon.jpg"
+                                     },
+    "bakirkoy-yesilkoy-tarihi":  {
+                                     "title":  "Yeşilköy Feneri",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/bakirkoy-yesilkoy-tarihi.jpg"
+                                 },
+    "adalar-tas-mektep":  {
+                              "title":  "File:Taş Mektep (Büyükada)",
+                              "source":  "Wikimedia Commons",
+                              "image":  "assets/places/adalar-tas-mektep.jpg"
+                          },
+    "atasehir-mimar-sinan-camii":  {
+                                       "title":  "Mimar Sinan Camii",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/atasehir-mimar-sinan-camii.jpg"
+                                   },
+    "bakirkoy-istanbul-akvaryum":  {
+                                       "title":  "İstanbul Akvaryum",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/bakirkoy-istanbul-akvaryum.jpg"
+                                   },
+    "bahcelievler-siyavuspasa-kasri":  {
+                                           "title":  "File:Siyavuş Paşa Çeşmesi \u0026 Kasrı Çevresi",
+                                           "source":  "Wikimedia Commons",
+                                           "image":  "assets/places/bahcelievler-siyavuspasa-kasri.jpg"
+                                       },
+    "kadikoy-bahariye-tellalzade":  {
+                                        "title":  "Bahariye, Kadıköy",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/kadikoy-bahariye-tellalzade.jpg"
+                                    },
+    "bayrampasa-forum-istanbul":  {
+                                      "title":  "File:IKEA Forum Istanbul.jpg",
+                                      "source":  "Wikimedia Commons",
+                                      "image":  "assets/places/bayrampasa-forum-istanbul.jpg"
+                                  },
+    "zeytinburnu-yenikapi-mevlevihanesi":  {
+                                               "title":  "Yenikapı Mevlevihanesi",
+                                               "source":  "tr.wikipedia.org",
+                                               "image":  "assets/places/zeytinburnu-yenikapi-mevlevihanesi.jpg"
+                                           },
+    "sisli-askeri-muze-kutuphane":  {
+                                        "title":  "Askerî Müze (İstanbul)",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/sisli-askeri-muze-kutuphane.jpg"
+                                    },
+    "tuzla-selale-parki":  {
+                               "title":  "Şelale Eğitim Parkı - Planetaryum ve Gözlemevi",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/tuzla-selale-parki.jpg"
+                           },
+    "besiktas-ihlamur-kasri":  {
+                                   "title":  "Ihlamur Kasrı",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/besiktas-ihlamur-kasri.jpg"
+                               },
+    "sisli-bomontiada":  {
+                             "title":  "Ara Güler Müzesi",
+                             "source":  "tr.wikipedia.org",
+                             "image":  "assets/places/sisli-bomontiada.jpg"
+                         },
+    "kartal-dragos-tepesi":  {
+                                 "title":  "Dragos",
+                                 "source":  "tr.wikipedia.org",
+                                 "image":  "assets/places/kartal-dragos-tepesi.jpg"
+                             },
+    "tuzla-istanbul-park":  {
+                                "title":  "İstanbul Park",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/tuzla-istanbul-park.jpg"
+                            },
+    "zeytinburnu-sur-yuruyusu":  {
+                                     "title":  "Konstantinopolis Surları",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/zeytinburnu-sur-yuruyusu.jpg"
+                                 },
+    "sariyer-borek-balik":  {
+                                "title":  "Sarıyer böreği",
+                                "source":  "en.wikipedia.org",
+                                "image":  "assets/places/sariyer-borek-balik.jpg"
+                            },
+    "fatih-vefa-boza":  {
+                            "title":  "Vefa Bozacısı",
+                            "source":  "tr.wikipedia.org",
+                            "image":  "assets/places/fatih-vefa-boza.jpg"
+                        },
+    "beykoz-hidiv-kasri":  {
+                               "title":  "Hidiv Kasrı",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/beykoz-hidiv-kasri.jpg"
+                           },
+    "zeytinburnu-yedikule-hisari":  {
+                                        "title":  "Yedikule Zindanları",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/zeytinburnu-yedikule-hisari.jpg"
+                                    },
+    "zeytinburnu-balikli-rum-kilisesi":  {
+                                             "title":  "Balıklı Meryem Ana Rum Manastırı",
+                                             "source":  "tr.wikipedia.org",
+                                             "image":  "assets/places/zeytinburnu-balikli-rum-kilisesi.jpg"
+                                         },
+    "beykoz-cam-muzesi-kutuphane":  {
+                                        "title":  "Beykoz Cam ve Billur Müzesi",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/beykoz-cam-muzesi-kutuphane.jpg"
+                                    },
+    "esenyurt-akbati-festival-park":  {
+                                          "title":  "File:BAHCESEHIR,GENEL - panoramio.jpg",
+                                          "source":  "Wikimedia Commons",
+                                          "image":  "assets/places/esenyurt-akbati-festival-park.jpg"
+                                      },
+    "kucukcekmece-lezzet":  {
+                                "title":  "Küçükçekmece Gölü",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/kucukcekmece-lezzet.jpg"
+                            },
+    "sariyer-sadberk-hanim-muzesi":  {
+                                         "title":  "Sadberk Hanım Müzesi",
+                                         "source":  "tr.wikipedia.org",
+                                         "image":  "assets/places/sariyer-sadberk-hanim-muzesi.jpg"
+                                     },
+    "uskudar-mihrimah-camlica":  {
+                                     "title":  "Mihrimah Sultan Mosque, Üsküdar",
+                                     "source":  "en.wikipedia.org",
+                                     "image":  "assets/places/uskudar-mihrimah-camlica.jpg"
+                                 },
+    "sisli-harbiye-acikhava-crr":  {
+                                       "title":  "Cemil Topuzlu Açıkhava Tiyatrosu",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/sisli-harbiye-acikhava-crr.jpg"
+                                   },
+    "uskudar-fethipasa":  {
+                              "title":  "Fethipaşa Korusu",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/uskudar-fethipasa.jpg"
+                          },
+    "sultanbeyli-aydos-kalecik":  {
+                                      "title":  "File:DSC 5400 Aydos harabeleri - panoramio.jpg",
+                                      "source":  "Wikimedia Commons",
+                                      "image":  "assets/places/sultanbeyli-aydos-kalecik.jpg"
+                                  },
+    "esenler-ytu-davutpasa-otag":  {
+                                       "title":  "Otağ-ı Hümâyun",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/esenler-ytu-davutpasa-otag.jpg"
+                                   },
+    "kadikoy-muze-gazhane":  {
+                                 "title":  "Hasanpaşa Gazhanesi",
+                                 "source":  "tr.wikipedia.org",
+                                 "image":  "assets/places/kadikoy-muze-gazhane.jpg"
+                             },
+    "uskudar-validebag-adile-sultan":  {
+                                           "title":  "Adile Sultan Kasrı",
+                                           "source":  "tr.wikipedia.org",
+                                           "image":  "assets/places/uskudar-validebag-adile-sultan.jpg"
+                                       },
+    "fatih-ayasofya":  {
+                           "title":  "Ayasofya",
+                           "source":  "tr.wikipedia.org",
+                           "image":  "assets/places/fatih-ayasofya.jpg"
+                       },
+    "kartal-masal-muzesi":  {
+                                "title":  "Kartal Belediyesi Masal Müzesi",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/kartal-masal-muzesi.jpg"
+                            },
+    "besiktas-deniz-muzesi-kutuphane":  {
+                                            "title":  "İstanbul Deniz Müzesi",
+                                            "source":  "tr.wikipedia.org",
+                                            "image":  "assets/places/besiktas-deniz-muzesi-kutuphane.jpg"
+                                        },
+    "arnavutkoy-karaburun-balik":  {
+                                       "title":  "File:Karaburun (Istanbul) 2013 (1).JPG",
+                                       "source":  "Wikimedia Commons",
+                                       "image":  "assets/places/arnavutkoy-karaburun-balik.jpg"
+                                   },
+    "sariyer-sabanci-muzesi":  {
+                                   "title":  "Sakıp Sabancı Müzesi",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/sariyer-sabanci-muzesi.jpg"
+                               },
+    "beykoz-kanlica-anadoluhisari":  {
+                                         "title":  "Anadolu Hisarı",
+                                         "source":  "tr.wikipedia.org",
+                                         "image":  "assets/places/beykoz-kanlica-anadoluhisari.jpg"
+                                     },
+    "besiktas-dolmabahce":  {
+                                "title":  "Dolmabahçe Sarayı",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/besiktas-dolmabahce.jpg"
+                            },
+    "sile-kalesi-feneri":  {
+                               "title":  "Şile Feneri",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/sile-kalesi-feneri.jpg"
+                           },
+    "umraniye-ifm-meydan-istanbul":  {
+                                         "title":  "İstanbul Finans Merkezi",
+                                         "source":  "tr.wikipedia.org",
+                                         "image":  "assets/places/umraniye-ifm-meydan-istanbul.jpg"
+                                     },
+    "fatih-topkapi":  {
+                          "title":  "Topkapı Sarayı",
+                          "source":  "tr.wikipedia.org",
+                          "image":  "assets/places/fatih-topkapi.jpg"
+                      },
+    "silivri-danamandira-tabiat-parki":  {
+                                             "title":  "Danamandıra Tabiat Parkı",
+                                             "source":  "tr.wikipedia.org",
+                                             "image":  "assets/places/silivri-danamandira-tabiat-parki.jpg"
+                                         },
+    "beyoglu-cukurcuma":  {
+                              "title":  "İstiklal Caddesi",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/beyoglu-cukurcuma.jpg"
+                          },
+    "pendik-viaport-asia":  {
+                                "title":  "File:Pendik, Viaport.jpg",
+                                "source":  "Wikimedia Commons",
+                                "image":  "assets/places/pendik-viaport-asia.jpg"
+                            },
+    "cekmekoy-omerli-koyleri":  {
+                                    "title":  "Ömerli, Çekmeköy",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/cekmekoy-omerli-koyleri.jpg"
+                                },
+    "sisli-abdi-ipekci":  {
+                              "title":  "File:Tesvikiye, Istanbul 02.jpg",
+                              "source":  "Wikimedia Commons",
+                              "image":  "assets/places/sisli-abdi-ipekci.jpg"
+                          },
+    "beyoglu-ataturk-kitapligi":  {
+                                      "title":  "Atatürk Kitaplığı",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/beyoglu-ataturk-kitapligi.jpg"
+                                  },
+    "gungoren-kultur-park":  {
+                                 "title":  "File:Atatürk cad. - panoramio.jpg",
+                                 "source":  "Wikimedia Commons",
+                                 "image":  "assets/places/gungoren-kultur-park.jpg"
+                             },
+    "sariyer-garipce-rumeli-feneri":  {
+                                          "title":  "Garipçe, Sarıyer",
+                                          "source":  "tr.wikipedia.org",
+                                          "image":  "assets/places/sariyer-garipce-rumeli-feneri.jpg"
+                                      },
+    "beykoz-kanlica-yogurdu":  {
+                                   "title":  "Kanlıca",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/beykoz-kanlica-yogurdu.jpg"
+                               },
+    "zeytinburnu-panorama-1453":  {
+                                      "title":  "Panorama 1453 Tarih Müzesi",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/zeytinburnu-panorama-1453.jpg"
+                                  },
+    "besiktas-yildiz-sarayi":  {
+                                   "title":  "Yıldız Sarayı",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/besiktas-yildiz-sarayi.jpg"
+                               },
+    "sultangazi-guzelce-kemeri":  {
+                                      "title":  "Güzelce Kemeri",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/sultangazi-guzelce-kemeri.jpg"
+                                  },
+    "bakirkoy-florya-kosku":  {
+                                  "title":  "Florya Atatürk Deniz Köşkü",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/bakirkoy-florya-kosku.jpg"
+                              },
+    "fatih-kariye-camii":  {
+                               "title":  "Kariye Camii",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/fatih-kariye-camii.jpg"
+                           },
+    "arnavutkoy-karaburun-feneri":  {
+                                        "title":  "File:Karaburun (Istanbul) 2013 (1).JPG",
+                                        "source":  "Wikimedia Commons",
+                                        "image":  "assets/places/arnavutkoy-karaburun-feneri.jpg"
+                                    },
+    "catalca-yalikoy-ormanli-sahili":  {
+                                           "title":  "Kıyı kumulları",
+                                           "source":  "tr.wikipedia.org",
+                                           "image":  "assets/places/catalca-yalikoy-ormanli-sahili.jpg"
+                                       },
+    "eyupsultan-santralistanbul":  {
+                                       "title":  "Santralistanbul",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/eyupsultan-santralistanbul.jpg"
+                                   },
+    "arnavutkoy-karaburun-sahil":  {
+                                       "title":  "File:Karaburun Limanı (Arnavutköy)",
+                                       "source":  "Wikimedia Commons",
+                                       "image":  "assets/places/arnavutkoy-karaburun-sahil.jpg"
+                                   },
+    "sisli-tatbak-nisantasi":  {
+                                   "title":  "File:Tesvikiye, Istanbul 01.jpg",
+                                   "source":  "Wikimedia Commons",
+                                   "image":  "assets/places/sisli-tatbak-nisantasi.jpg"
+                               },
+    "galata-serdar-i-ekrem":  {
+                                  "title":  "Kamondo Merdivenleri",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/galata-serdar-i-ekrem.jpg"
+                              },
+    "sultanbeyli-fatih-bulvari":  {
+                                      "title":  "File:SULTANBEYLİ MERKEZ - panoramio.jpg",
+                                      "source":  "Wikimedia Commons",
+                                      "image":  "assets/places/sultanbeyli-fatih-bulvari.jpg"
+                                  },
+    "pendik-sahil-marina":  {
+                                "title":  "File:Pendik-Sahilyolu.jpg",
+                                "source":  "Wikimedia Commons",
+                                "image":  "assets/places/pendik-sahil-marina.jpg"
+                            },
+    "agva-nehir-balik":  {
+                             "title":  "File:On Agva Coast - panoramio.jpg",
+                             "source":  "Wikimedia Commons",
+                             "image":  "assets/places/agva-nehir-balik.jpg"
+                         },
+    "esenler-millet-bahcesi":  {
+                                   "title":  "15 Temmuz Millet Bahçesi",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/esenler-millet-bahcesi.jpg"
+                               },
+    "kagithane-cendere-sanat-muzesi":  {
+                                           "title":  "Cendere Sanat Müzesi",
+                                           "source":  "tr.wikipedia.org",
+                                           "image":  "assets/places/kagithane-cendere-sanat-muzesi.jpg"
+                                       },
+    "besiktas-akaretler-bebek":  {
+                                     "title":  "Akaretler",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/besiktas-akaretler-bebek.jpg"
+                                 },
+    "beykoz-kucuksu-kasri":  {
+                                 "title":  "Küçüksu Kasrı",
+                                 "source":  "tr.wikipedia.org",
+                                 "image":  "assets/places/beykoz-kucuksu-kasri.jpg"
+                             },
+    "uskudar-aziz-mahmud-hudayi-cinili":  {
+                                              "title":  "Çinili Cami",
+                                              "source":  "tr.wikipedia.org",
+                                              "image":  "assets/places/uskudar-aziz-mahmud-hudayi-cinili.jpg"
+                                          },
+    "beykoz-polonezkoy":  {
+                              "title":  "Polonezköy Tabiat Parkı",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/beykoz-polonezkoy.jpg"
+                          },
+    "maltepe-bagdat-caddesi":  {
+                                   "title":  "Bağdat Caddesi",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/maltepe-bagdat-caddesi.jpg"
+                               },
+    "gaziosmanpasa-venezia-mega-outlet":  {
+                                              "title":  "Kiptaş-Venezia",
+                                              "source":  "tr.wikipedia.org",
+                                              "image":  "assets/places/gaziosmanpasa-venezia-mega-outlet.jpg"
+                                          },
+    "sariyer-kilyos-kumkoy-plajlari":  {
+                                           "title":  "Kilyos",
+                                           "source":  "tr.wikipedia.org",
+                                           "image":  "assets/places/sariyer-kilyos-kumkoy-plajlari.jpg"
+                                       },
+    "kadikoy-baris-manco-oyuncak-muzesi":  {
+                                               "title":  "İstanbul Oyuncak Müzesi",
+                                               "source":  "tr.wikipedia.org",
+                                               "image":  "assets/places/kadikoy-baris-manco-oyuncak-muzesi.jpg"
+                                           },
+    "adalar-kinaliada":  {
+                             "title":  "Kınalıada",
+                             "source":  "tr.wikipedia.org",
+                             "image":  "assets/places/adalar-kinaliada.jpg"
+                         },
+    "buyukcekmece-kanuni-koprusu":  {
+                                        "title":  "Kanunî Sultan Süleyman Köprüsü",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/buyukcekmece-kanuni-koprusu.jpg"
+                                    },
+    "basaksehir-ataturk-olimpiyat-stadi":  {
+                                               "title":  "Atatürk Olimpiyat Stadyumu",
+                                               "source":  "tr.wikipedia.org",
+                                               "image":  "assets/places/basaksehir-ataturk-olimpiyat-stadi.jpg"
+                                           },
+    "eyupsultan-zal-mahmud-pasa":  {
+                                       "title":  "Zal Mahmud Paşa Camii",
+                                       "source":  "tr.wikipedia.org",
+                                       "image":  "assets/places/eyupsultan-zal-mahmud-pasa.jpg"
+                                   },
+    "bakirkoy-yesilkoy-sahil":  {
+                                    "title":  "Yeşilköy",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/bakirkoy-yesilkoy-sahil.jpg"
+                                },
+    "gungoren-merter-tekstil":  {
+                                    "title":  "Merter",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/gungoren-merter-tekstil.jpg"
+                                },
+    "bakirkoy-havacilik-muzesi":  {
+                                      "title":  "İstanbul Hava Kuvvetleri Müzesi",
+                                      "source":  "tr.wikipedia.org",
+                                      "image":  "assets/places/bakirkoy-havacilik-muzesi.jpg"
+                                  },
+    "basaksehir-bahcesehir-golet":  {
+                                        "title":  "Bahçeşehir (semt)",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/basaksehir-bahcesehir-golet.jpg"
+                                    },
+    "kucukcekmece-mimar-sinan-koprusu":  {
+                                             "title":  "Küçükçekmece Köprüsü",
+                                             "source":  "tr.wikipedia.org",
+                                             "image":  "assets/places/kucukcekmece-mimar-sinan-koprusu.jpg"
+                                         },
+    "eyup-sultan-camii":  {
+                              "title":  "Eyüp Sultan Camii",
+                              "source":  "tr.wikipedia.org",
+                              "image":  "assets/places/eyup-sultan-camii.jpg"
+                          },
+    "basaksehir-shamlar-arkeoloji":  {
+                                         "title":  "Yarımburgaz Mağarası",
+                                         "source":  "tr.wikipedia.org",
+                                         "image":  "assets/places/basaksehir-shamlar-arkeoloji.jpg"
+                                     },
+    "adalar-degirmenburnu":  {
+                                 "title":  "Değirmenburnu Tabiat Parkı",
+                                 "source":  "tr.wikipedia.org",
+                                 "image":  "assets/places/adalar-degirmenburnu.jpg"
+                             },
+    "eyup-feshane":  {
+                         "title":  "Feshane",
+                         "source":  "tr.wikipedia.org",
+                         "image":  "assets/places/eyup-feshane.jpg"
+                     },
+    "kadikoy-haydarpasa-gari":  {
+                                    "title":  "Haydarpaşa Garı",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/kadikoy-haydarpasa-gari.jpg"
+                                },
+    "kadikoy-ayia-efimia":  {
+                                "title":  "Süreyya Operası",
+                                "source":  "tr.wikipedia.org",
+                                "image":  "assets/places/kadikoy-ayia-efimia.jpg"
+                            },
+    "bakirkoy-florya-ormani":  {
+                                   "title":  "Florya Atatürk Kent Ormanı",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/bakirkoy-florya-ormani.jpg"
+                               },
+    "beyoglu-inci-mandabatmaz":  {
+                                     "title":  "File:Old tramway Istanbul (2842060495).jpg",
+                                     "source":  "Wikimedia Commons",
+                                     "image":  "assets/places/beyoglu-inci-mandabatmaz.jpg"
+                                 },
+    "uskudar-camlica-kulesi":  {
+                                   "title":  "Çamlıca Kulesi",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/uskudar-camlica-kulesi.jpg"
+                               },
+    "bakirkoy-fildami-sarnici":  {
+                                     "title":  "Fildamı Sarnıcı",
+                                     "source":  "tr.wikipedia.org",
+                                     "image":  "assets/places/bakirkoy-fildami-sarnici.jpg"
+                                 },
+    "fatih-suleymaniye-camii":  {
+                                    "title":  "Süleymaniye Camii",
+                                    "source":  "tr.wikipedia.org",
+                                    "image":  "assets/places/fatih-suleymaniye-camii.jpg"
+                                },
+    "adalar-roma-dondurma":  {
+                                 "title":  "File:Büyükada İskelesi \u0026 Sahil",
+                                 "source":  "Wikimedia Commons",
+                                 "image":  "assets/places/adalar-roma-dondurma.jpg"
+                             },
+    "besiktas-ortakoy-camii":  {
+                                   "title":  "Büyük Mecidiye Camii",
+                                   "source":  "tr.wikipedia.org",
+                                   "image":  "assets/places/besiktas-ortakoy-camii.jpg"
+                               },
+    "eyup-rami-kutuphanesi":  {
+                                  "title":  "Rami Kışlası",
+                                  "source":  "tr.wikipedia.org",
+                                  "image":  "assets/places/eyup-rami-kutuphanesi.jpg"
+                              },
+    "besiktas-kahvalticilar":  {
+                                   "title":  "File:Istanbul-beşiktaş-boğaziçi-bosphour - panoramio.jpg",
+                                   "source":  "Wikimedia Commons",
+                                   "image":  "assets/places/besiktas-kahvalticilar.jpg"
+                               },
+    "karakoy-arap-camii":  {
+                               "title":  "Arap Camii",
+                               "source":  "tr.wikipedia.org",
+                               "image":  "assets/places/karakoy-arap-camii.jpg"
+                           },
+    "maltepe-bostanci-kulis-cami":  {
+                                        "title":  "Bostancı İstasyon Camii",
+                                        "source":  "tr.wikipedia.org",
+                                        "image":  "assets/places/maltepe-bostanci-kulis-cami.jpg"
+                                    }
+}
