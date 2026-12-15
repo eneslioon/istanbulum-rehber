@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İstanbul'um — Cebindeki Şehir & Keşif Rehberi</title>
+  <meta name="description" content="İstanbul'un en seçkin mekanları, gizli sokakları, meşhur lezzetleri, etkinlik takvimi ve gezdikçe yeşillenen etkileşimli keşif haritası." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Üst Navigasyon -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
+            <path d="M7 24C11 21 15 21 18 24C21 21 25 21 29 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 7L20.5 14H15.5L18 7Z" fill="currentColor"/>
+            <rect x="15.5" y="14" width="5" height="8" rx="1" fill="currentColor" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">İstanbul'um</span>
+          <span class="brand-sub" data-i18n="brandSub">Cebindeki Keşif Rehberi</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Ana Menü">
+        <button class="nav-btn active" data-tab="explore">
+          <span class="nav-icon">🧭</span> <span data-i18n="navExplore">Keşfet</span>
+        </button>
+        <button class="nav-btn" data-tab="map">
+          <span class="nav-icon">🗺️</span> <span data-i18n="navMap">Yeşillenen Harita</span>
+        </button>
+        <button class="nav-btn" data-tab="events">
+          <span class="nav-icon">🎭</span> <span data-i18n="navEvents">Etkinlikler</span>
+        </button>
+        <button class="nav-btn" data-tab="routes">
+          <span class="nav-icon">🚶</span> <span data-i18n="navRoutes">Hazır Rotalar</span>
+        </button>
+        <button class="nav-btn" data-tab="album">
+          <span class="nav-icon">📸</span> <span data-i18n="navAlbum">Fotoğraf Albümüm</span>
+        </button>
+        <button class="nav-btn" data-tab="journal">
+          <span class="nav-icon">📖</span> <span data-i18n="navJournal">Günlüğüm</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="headerProgressPill" title="Toplam İstanbul Keşif İlerlemen">
+          <span class="progress-dot"></span>
+          <span id="headerProgressText">0/0 Gezildi</span>
+        </div>
+
+        <button class="icon-btn" id="langToggleBtn" title="Switch to English" aria-label="Dil / Language" style="font-weight:800;font-size:0.78rem;">
+          EN
+        </button>
+
+        <button class="icon-btn" id="cityKitBtn" data-tab="kit" title="İstanbul Pratik Ulaşım & Şehir Kiti" aria-label="İstanbul Bilgi Kartları">
+          <span>🚇</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" title="Boğaz Gecesi / Gündüz Modu" aria-label="Tema Değiştir">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button class="user-btn" id="authTriggerBtn">
+          <span class="user-avatar" id="headerAvatar">👤</span>
+          <span class="user-name" id="headerUserName">Giriş Yap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="main-container">
+    <!-- TAB 1: KEŞFET -->
+    <section class="tab-panel active" id="tab-explore">
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-badge" data-i18n="heroBadge">✨ 39 Resmi İlçe • Tüm İstanbul Rehberi</div>
+          <h1 class="hero-title" data-i18n="heroTitle">İstanbul'u Bir Turist Gibi Değil, Bir Kaşif Gibi Yaşa</h1>
+          <p class="hero-desc" data-i18n-html="heroDesc">
+            Tarihi yapılar, gizli kütüphaneler, meşhur sokaklar, yerel lezzetler ve ulaşım tüyoları tek yerde.
+            Gittiğin yerleri <strong>"Gezdim"</strong> olarak işaretle, haritanı yeşillendir, fotoğraf ve yorumlarınla deneyimlerini paylaş!
+          </p>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+        <div class="hero-visual">
+          <div class="bosphorus-card">
+            <div class="bosphorus-card-header">
+              <span data-i18n="dailyPickTitle">Bugünün Önerisi</span>
+              <span class="gold-pill" id="dailyPickDistrict">Fatih</span>
+            </div>
+            <h3 id="dailyPickTitle">Yükleniyor...</h3>
+            <p id="dailyPickDesc"></p>
+            <button class="btn btn-gold btn-sm" id="dailyPickBtn" data-i18n="dailyPickBtn">Mekanı İncele →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arama & Filtre Çubuğu -->
+      <div class="filter-panel">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Mekan, sokak, yemek, metro durağı veya ilçe ara... (örn: Balat, boza, ücretsiz)" />
+            <button class="clear-search hidden" id="clearSearchBtn" aria-label="Aramayı temizle">✕</button>
+          </div>
+          <div class="quick-toggles">
+            <button class="toggle-chip" id="filterFreeBtn" data-i18n="filterFree">🎟️ Sadece Ücretsiz</button>
+            <button class="toggle-chip" id="filterMuzekartBtn" data-i18n="filterMuzekart">🏛️ Müzekart</button>
+            <button class="toggle-chip" id="filterUnvisitedBtn" data-i18n="filterUnvisited">📍 Henüz Gezmediklerim</button>
+          </div>
+        </div>
+
+        <!-- İlçe Seçici -->
+        <div class="filter-group">
+          <span class="filter-label" data-i18n="filterDistrictLabel">İlçe / Bölge:</span>
+          <div class="chip-scroll" id="districtFilterBar"></div>
+        </div>
+
+        <!-- Kategori Seçici -->
+        <div class="filter-group">
+          <span class="filter-label" data-i18n="filterCategoryLabel">Kategori:</span>
+          <div class="chip-scroll" id="categoryFilterBar"></div>
+        </div>
+      </div>
+
+      <!-- Sonuç Özeti & Sıralama -->
+      <div class="results-header">
+        <div class="results-count" id="resultsCount">0 mekan listeleniyor</div>
+        <div class="sort-wrap">
+          <label for="sortSelect" data-i18n="sortLabel">Sırala:</label>
+          <select id="sortSelect">
+            <option value="featured" data-i18n="sortFeatured">Öne Çıkanlar</option>
+            <option value="rating" data-i18n="sortRating">Google Puanı (Yüksek → Düşük)</option>
+            <option value="community" data-i18n="sortVisitor">Ziyaretçi Oyu</option>
+            <option value="unvisited" data-i18n="sortUnvisited">Önce Gezmediklerim</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mekan Kartları Grid -->
+      <div class="places-grid" id="placesGrid"></div>
+    </section>
+
+    <!-- TAB: İSTANBUL PRATİK ULAŞIM & ŞEHİR KİTİ -->
+    <section class="tab-panel" id="tab-kit">
+      <section class="survival-kit" style="margin-top:0;">
+        <div class="section-head">
+          <h2 data-i18n="kitHeadTitle">🚇 İstanbul Pratik Ulaşım & Şehir Kiti</h2>
+          <p data-i18n="kitHeadDesc">İlk kez gelenler, kısa süreli yaşayanlar ve şehri yerlisi gibi gezmek isteyenler için detaylı ulaşım ve hayatta kalma rehberi</p>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <div class="kit-icon">💳</div>
+            <h3>İstanbulkart, Abonman & Aktarma</h3>
+            <p>Metro, tramvay, metrobüs, otobüs, teleferik ve şehir hatları vapurlarının tamamında geçerlidir. İstasyonlardaki sarı/mavi Biletmatik'lerden veya <strong>İstanbulkart Mobil</strong> üzerinden QR kodla kullanılabilir. 2 saat içindeki ilk 5 aktarmada kademeli aktarma indirimi uygulanır; Marmaray ve Metrobüs'te mesafe bazlı ücret çekildiği için çıkışta turnike yanındaki <strong>ücret iade cihazlarına</strong> kartınızı okutmayı unutmayın.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">🚇</div>
+            <h3>Ana Raylı Sistem Omurgası</h3>
+            <p>Avrupa yakasında <strong>T1 (Kabataş–Bağcılar)</strong> Tarihi Yarımada'nın bel kemiğidir; <strong>M2 (Yenikapı–Hacıosman)</strong> Taksim, Şişli ve Sarıyer'i bağlar; <strong>T5</strong> Haliç kıyısını Eyüp'e taşır. Anadolu yakasında <strong>M4 (Kadıköy–Sabiha Gökçen)</strong> ve <strong>M5 (Üsküdar–Samandıra)</strong> en hızlı hatlardır. Dik yokuşlar için Kabataş–Taksim (F1) ve Karaköy–Beyoğlu (F2 Tarihi Tünel) fünikülerlerini kullanın.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">🚆</div>
+            <h3>Marmaray & 24 Saat Metrobüs</h3>
+            <p><strong>Marmaray</strong> Halkalı'dan Gebze'ye Boğaz'ın altından 4 dakikada kıtalararası geçiş sağlar ve Sirkeci, Üsküdar, Yenikapı, Kadıköy (Ayrılık Çeşmesi) ile tüm banliyöleri bağlar. <strong>Metrobüs</strong> ise Söğütlüçeşme–Beylikdüzü arasında kendi özel şeridinden <strong>7/24 kesintisiz</strong> çalışır; hafta sonu gece 00:30–05:30 arası M1, M2, M4, M5, M6, M7 metrolarında da Gece Metrosu seferleri vardır.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">⛴️</div>
+            <h3>Vapur, Deniz Taksi & Bisiklet</h3>
+            <p>Eminönü, Karaköy, Beşiktaş, Kadıköy ve Üsküdar arası trafiğe takılmadan en keyifli ulaşım yoludur. Boğaz Hattı vapurları Rumeli Kavağı ve Anadolu Kavağı'na kadar çıkar; Haliç Hattı Üsküdar'dan Eyüp'e uğrar. Adalar'a Kabataş, Eminönü, Kadıköy ve Bostancı'dan düzenli vapurlar kalkar; vapurlara ekstra ücret ödemeden bisikletle binebilirsiniz.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">🏛️</div>
+            <h3>Müzekart, E-Bilet & Pazartesi Kuralı</h3>
+            <p>T.C. vatandaşları için yıllık <strong>Müzekart</strong>; Topkapı Sarayı (ana bölüm), Galata Kulesi, Rumeli Hisarı, Ihlamur Kasrı, Yıldız Sarayı ve Arkeoloji Müzeleri gibi Kültür Bakanlığı ile Milli Saraylar noktalarında büyük tasarruf sağlar. <strong>Önemli:</strong> Devlet müzelerinin çoğu <strong>Pazartesi</strong> günleri kapalıdır (Topkapı Sarayı <strong>Salı</strong> günü kapalıdır!); özel müzeler (Pera, Sabancı, Rahmi Koç) ise genellikle Pazartesi kapalıdır.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">✈️</div>
+            <h3>Havalimanlarından Merkeze (IST & SAW)</h3>
+            <p><strong>İstanbul Havalimanı (IST):</strong> <strong>M11 Metrosu</strong> ile Gayrettepe (M2 aktarma) veya Kağıthane (M7 aktarma) yönüne hızla inebilir, ya da <strong>Havaist</strong> otobüsleriyle Taksim, Kadıköy ve Bakırköy'e geçebilirsiniz. <strong>Sabiha Gökçen (SAW):</strong> <strong>M4 Metrosu</strong> doğrudan terminale bağlıdır; Ayrılık Çeşmesi'nden Marmaray'a, Kadıköy'den vapurlara veya Havabus ile Taksim'e ulaşabilirsiniz.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">⏰</div>
+            <h3>Yoğun Saat & Trafik Taktikleri</h3>
+            <p>Hafta içi <strong>07:45–10:00</strong> ve <strong>17:15–19:45</strong> arası köprüler, D-100 ve sahil yolları çok yoğundur. Bu saatlerde taksi veya otobüs yerine mutlaka <strong>Marmaray, M2/M4/M5 Metro, T1 Tramvay</strong> veya <strong>vapur</strong> tercih edin. İstiklal, Eminönü ve Kadıköy Çarşı gibi yoğun noktalarda yürümek araçtan her zaman daha hızlıdır.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-icon">📱</div>
+            <h3>Hayat Kurtaran Uygulamalar & Acil Hatlar</h3>
+            <p>Otobüs saatleri için <strong>Otobüsüm Nerede</strong>, anlık yol durumu için <strong>İBB CepTrafik</strong>, taksi çağırmak için <strong>BiTaksi / iTaksi</strong> (taksimetre ve güzergah takibi için) kullanın. Meydanlarda ve toplu taşımada <strong>İBB Wi-Fi</strong> ücretsizdir. Turist danışma, kayıp eşya ve şehir içi tüm sorunlar için <strong>ALO 153 (Beyaz Masa)</strong> 7/24 hizmet verir.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: YEŞİLLENEN HARİTA -->
+    <section class="tab-panel" id="tab-map">
+      <div class="map-layout">
+        <aside class="map-sidebar">
+          <div class="map-sidebar-head">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 data-i18n="mapSidebarTitle">🗺️ İstanbul Haritası</h2>
+              <span class="badge badge-free" id="mapGlobalBadge">0/188</span>
+            </div>
+            <div class="dp-bar" style="margin-top:0.45rem;">
+              <div class="dp-fill" id="mapGlobalFill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="map-sidebar-tabs">
+            <button class="ms-tab active" data-mstab="places"><span data-i18n="mapTabPlaces">📍 Mekanlar</span> (<span id="mapPlacesCount">0</span>)</button>
+            <button class="ms-tab" data-mstab="districts" data-i18n="mapTabDistricts">📊 39 İlçe</button>
+          </div>
+
+          <div class="map-filters">
+            <select id="mapDistrictFilter">
+              <option value="all" data-i18n="mapAllDistricts">Tüm İlçeler (39)</option>
+            </select>
+            <select id="mapCategoryFilter">
+              <option value="all" data-i18n="mapAllCategories">Tüm Kategoriler</option>
+            </select>
+          </div>
+
+          <div id="mapPlacesPanel" class="map-sidebar-panel">
+            <div class="district-progress-list" id="mapPlacesList"></div>
+          </div>
+
+          <div id="mapDistrictsPanel" class="map-sidebar-panel hidden">
+            <input type="text" id="mapDistrictSearch" class="ms-search" data-i18n-placeholder="mapDistrictSearch" placeholder="İlçe ara (örn: Kadıköy, Beşiktaş)..." />
+            <div class="district-progress-list" id="districtProgressList"></div>
+          </div>
+        </aside>
+
+        <div class="map-canvas-wrap">
+          <div class="map-floating-bar">
+            <div class="map-search-box">
+              <span>🔍</span>
+              <input type="text" id="mapSearchInput" data-i18n-placeholder="mapSearchPlaceholder" placeholder="Haritada mekan, sokak, yemek ara..." />
+              <button class="clear-search hidden" id="clearMapSearchBtn" aria-label="Temizle">✕</button>
+            </div>
+            <div class="map-quick-pills">
+              <button class="mpill" id="mapFreeBtn" data-i18n="mapFree">🎟️ Ücretsiz</button>
+              <button class="mpill" id="mapMuzeBtn" data-i18n="mapMuzekart">🏛️ Müzekart</button>
+              <button class="mpill" id="mapVisitedBtn" data-i18n="mapVisited">✓ Gezdiklerim</button>
+            </div>
+            <div class="map-util-btns">
+              <button class="btn btn-sm btn-primary" id="locateMeBtn" data-i18n="locateMe" title="Konumumu Haritada Göster">📍 Konumum</button>
+              <button class="btn btn-sm btn-emerald-outline active" id="toggleRegionsBtn" data-i18n="toggleRegions" title="İlçe Yeşillenme Halelerini Göster/Gizle">🌿 Bölgeler</button>
+              <button class="btn btn-sm btn-ghost" id="resetMapViewBtn" data-i18n="resetMap" title="Tüm İstanbul'u Göster">🧭 İstanbul</button>
+            </div>
+          </div>
+
+          <!-- Harita Katmanı Seçici (Sağ Alt) -->
+          <div class="map-layer-switcher" id="mapLayerSwitcher" title="Harita Görünümü">
+            <button class="layer-btn active" data-layer="osm" data-i18n="layerStreet">🗺️ Sokak</button>
+            <button class="layer-btn" data-layer="clean" data-i18n="layerClean">✨ Sade</button>
+            <button class="layer-btn" data-layer="sat" data-i18n="layerSat">🛰️ Uydu</button>
+          </div>
+
+          <!-- Aktif Rota Çubuğu -->
+          <div class="map-route-banner hidden" id="mapRouteBanner">
+            <span id="mapRouteTitle">🗺️ Rota aktif</span>
+            <button class="btn btn-sm btn-ghost" id="clearRouteBtn" data-i18n="closeRoute">Rotayı Kapat ✕</button>
+          </div>
+
+          <div id="istanbulMap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ETKİNLİKLER & TARİHLER -->
+    <section class="tab-panel" id="tab-events">
+      <div class="section-head">
+        <h2 data-i18n="eventsHeadTitle">🎭 İstanbul Etkinlik & Kültür Takvimi</h2>
+        <p data-i18n="eventsHeadDesc">Sergiler, festivaller, gece müzeciliği, konserler ve ücretsiz şehir yürüyüşleri</p>
+      </div>
+
+      <div class="events-toolbar">
+        <div class="chip-scroll" id="eventFilterBar">
+          <button class="chip active" data-evfilter="all" data-i18n="evAll">Tümü</button>
+          <button class="chip" data-evfilter="free" data-i18n="evFree">🎟️ Ücretsiz Etkinlikler</button>
+          <button class="chip" data-evfilter="Sergi" data-i18n="evExhibition">🖼️ Sergi</button>
+          <button class="chip" data-evfilter="Konser & Sahne" data-i18n="evConcert">🎶 Konser & Sahne</button>
+          <button class="chip" data-evfilter="Festival" data-i18n="evFestival">🎉 Festival</button>
+          <button class="chip" data-evfilter="Gece & Tur" data-i18n="evNight">🌙 Gece & Tur</button>
+        </div>
+      </div>
+
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- TAB 4: HAZIR ROTALAR -->
+    <section class="tab-panel" id="tab-routes">
+      <div class="section-head">
+        <h2 data-i18n="routesHeadTitle">🚶 Süreye & Ruh Haline Göre Hazır Rotalar</h2>
+        <p data-i18n="routesHeadDesc">İstanbul'da kısıtlı zamanın varsa durak durak planlanmış, ulaşımı hesaplanmış rotaları takip et</p>
+      </div>
+      <div class="routes-grid" id="routesGrid"></div>
+    </section>
+
+    <!-- TAB 5: FOTOĞRAF ALBÜMÜM -->
+    <section class="tab-panel" id="tab-album">
+      <div id="albumContent"></div>
+    </section>
+
+    <!-- TAB 6: GÜNLÜĞÜM & PROFİLİM -->
+    <section class="tab-panel" id="tab-journal">
+      <div id="journalContent"></div>
+    </section>
+  </main>
+
+  <!-- Mobil Alt Menü -->
+  <nav class="mobile-nav" aria-label="Mobil Menü">
+    <button class="mobile-nav-btn active" data-tab="explore"><span>🧭</span><small data-i18n="mNavExplore">Keşfet</small></button>
+    <button class="mobile-nav-btn" data-tab="map"><span>🗺️</span><small data-i18n="mNavMap">Harita</small></button>
+    <button class="mobile-nav-btn" data-tab="events"><span>🎭</span><small data-i18n="mNavEvents">Etkinlik</small></button>
+    <button class="mobile-nav-btn" data-tab="routes"><span>🚶</span><small data-i18n="mNavRoutes">Rotalar</small></button>
+    <button class="mobile-nav-btn" data-tab="album"><span>📸</span><small data-i18n="mNavAlbum">Albüm</small></button>
+    <button class="mobile-nav-btn" data-tab="journal"><span>📖</span><small data-i18n="mNavJournal">Günlük</small></button>
+  </nav>
+
+  <!-- Mekan Detay Modalı -->
+  <div class="modal-backdrop hidden" id="placeModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card place-modal" id="placeModalContent"></div>
+  </div>
+
+  <!-- Üyelik / Giriş Modalı -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card auth-modal" id="authModalContent"></div>
+  </div>
+
+  <!-- Fotoğraf İnceleme (Lightbox) Modalı -->
+  <div class="modal-backdrop hidden" id="photoModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card photo-modal" id="photoModalContent"></div>
+  </div>
+
+  <!-- Toast Bildirim -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scriptler (file:// ve http:// ile tam uyumlu sıralı yükleme) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="data/districts.js"></script>
+  <script src="data/district-boundaries.js"></script>
+  <script src="data/places.js"></script>
+  <script src="data/guide-notes.js"></script>
+  <script src="data/events.js"></script>
+  <script src="data/routes.js"></script>
+  <script src="data/i18n-en.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
