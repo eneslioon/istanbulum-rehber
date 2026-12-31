@@ -1,209 +1,114 @@
-// Topluluk, Üyelik, Yorum, Oy, Fotoğraf ve "Gezdim" İlerleme Deposu
+// Yerel Profil, Yorum, Puan, Fotoğraf ve "Gezdim" İlerleme Deposu
+// Sunucu yoktur: her şey yalnızca bu tarayıcının localStorage alanında tutulur.
 
 (function () {
   const STORAGE_KEY = "istanbulum_community_v2";
 
-  function makePostcardSvg(title, subtitle, c1, c2, emoji) {
-    const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${c1}"/>
-          <stop offset="100%" stop-color="${c2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="500" fill="url(#g)"/>
-      <circle cx="640" cy="110" r="65" fill="rgba(244,196,78,0.28)"/>
-      <path d="M0 390 Q200 340 400 390 T800 385 L800 500 L0 500 Z" fill="rgba(7,18,30,0.35)"/>
-      <text x="60" y="210" font-size="78">${emoji}</text>
-      <text x="60" y="295" font-family="Georgia,serif" font-size="42" font-weight="bold" fill="#ffffff">${escXml(title)}</text>
-      <text x="60" y="342" font-family="sans-serif" font-size="22" fill="rgba(255,255,255,0.85)">${escXml(subtitle)}</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-
-  const SEED_PHOTOS = {
-    "fatih-ayasofya": [
-      {
-        id: "seed-ph1",
-        author: "Elif Yılmaz",
-        avatar: "🧭",
-        dataUrl: makePostcardSvg("Ayasofya Sabah Işığı", "Sultanahmet • Fatih", "#0c3b5e", "#1b6b7a", "🕌"),
-        caption: "Sabah 08:30'da kubbeden süzülen ışık inanılmazdı, hiç sıra yoktu.",
-        date: "2026-11-18",
-        ratingSum: 46,
-        ratingCount: 5
-      }
-    ],
-    "galata-kulesi": [
-      {
-        id: "seed-ph2",
-        author: "Can Demir",
-        avatar: "📸",
-        dataUrl: makePostcardSvg("Galata'da Gün Batımı", "Karaköy & Galata", "#1e293b", "#b45309", "🗼"),
-        caption: "Gün batımından 30 dakika önce çıktık, Haliç altın rengine büründü.",
-        date: "2026-12-01",
-        ratingSum: 38,
-        ratingCount: 4
-      }
-    ],
-    "uskudar-kuzguncuk": [
-      {
-        id: "seed-ph3",
-        author: "Selin Aksoy",
-        avatar: "🌿",
-        dataUrl: makePostcardSvg("Kuzguncuk İcadiye", "Üsküdar • Boğaz", "#065f46", "#0c4a6e", "🏘️"),
-        caption: "Renkli ahşap evler ve sokak kedileriyle tam bir masal sokağı.",
-        date: "2026-11-22",
-        ratingSum: 29,
-        ratingCount: 3
-      }
-    ]
-  };
-
-  const SEED_REVIEWS = {
-    "fatih-ayasofya": [
-      {
-        id: "seed-r1",
-        author: "Elif Yılmaz",
-        avatar: "🧭",
-        rating: 5,
-        text: "Sabah 08:30 gibi gittik, neredeyse hiç sıra yoktu. Kubbeden süzülen ışık gerçekten büyüleyici.",
-        date: "2026-11-18",
-        likes: 14,
-        dislikes: 0,
-        hearts: 9
-      },
-      {
-        id: "seed-r2",
-        author: "Can Demir",
-        avatar: "📸",
-        rating: 5,
-        text: "Sultanahmet tramvayından iner inmez karşınızda. Ücretsiz ibadet alanı ve tarihi atmosferi mutlaka görülmeli.",
-        date: "2026-12-02",
-        likes: 9,
-        dislikes: 0,
-        hearts: 5
-      }
-    ],
-    "fatih-balat-sokak": [
-      {
-        id: "seed-r3",
-        author: "Zeynep Kaya",
-        avatar: "🎨",
-        rating: 5,
-        text: "Kiremit Caddesi ve Merdivenli Yokuş sabah saatlerinde çok sakin, fotoğraf çekmek için harika!",
-        date: "2026-11-29",
-        likes: 11,
-        dislikes: 1,
-        hearts: 7
-      }
-    ],
-    "kadikoy-muze-gazhane": [
-      {
-        id: "seed-r4",
-        author: "Mert Arslan",
-        avatar: "📚",
-        rating: 5,
-        text: "Ücretsiz olması, kütüphanesi ve akşam açık hava konserleriyle İstanbul'daki favori kültür alanım.",
-        date: "2026-12-05",
-        likes: 18,
-        dislikes: 0,
-        hearts: 12
-      }
-    ],
-    "uskudar-kuzguncuk": [
-      {
-        id: "seed-r5",
-        author: "Selin Aksoy",
-        avatar: "🌿",
-        rating: 5,
-        text: "İcadiye Caddesi'nde yürüyüp Kuzguncuk Fırını'ndan mantar kurabiye almak harika bir hafta sonu ritüeli.",
-        date: "2026-11-22",
-        likes: 8,
-        dislikes: 0,
-        hearts: 6
-      }
-    ],
-    "karakoy-salt-galata": [
-      {
-        id: "seed-r6",
-        author: "Emre Aydın",
-        avatar: "🏛️",
-        rating: 5,
-        text: "Hem ücretsiz hem de çalışma ortamı muazzam. Alt kattaki Osmanlı Bankası kasalarını görmeyi unutmayın.",
-        date: "2026-12-01",
-        likes: 12,
-        dislikes: 0,
-        hearts: 8
-      }
-    ]
-  };
+  // Eski sürümün hazır gelen demo hesabı (yalnızca eski kayıtları temizlemek için)
+  const LEGACY_DEMO_ID = "demo-kasif";
+  const LEGACY_DEMO_VISITED = ["fatih-ayasofya", "karakoy-salt-galata", "kadikoy-moda-sahili"];
+  const LEGACY_DEMO_EVENTS = ["ev-pera-uzun-cuma"];
+  const LEGACY_DEMO_EMAIL = "kasif@istanbulum.app";
+  const LEGACY_DEFAULT_BIO = "İstanbul'u adım adım keşfeden Pro Kaşif.";
 
   function getDefaultState() {
     return {
       theme: "light",
       lang: "tr",
-      currentUser: {
-        id: "demo-kasif",
-        name: "İstanbul Kaşifi",
-        fullName: "İstanbul Kaşifi",
-        email: "kasif@istanbulum.app",
-        membershipTier: "pro",
-        prizeOptIn: true,
-        avatar: "🧭",
-        bio: "İstanbul'un gizli sokaklarını ve lezzetlerini keşfediyor."
-      },
-      users: [
-        {
-          id: "demo-kasif",
-          name: "İstanbul Kaşifi",
-          fullName: "İstanbul Kaşifi",
-          email: "kasif@istanbulum.app",
-          membershipTier: "pro",
-          prizeOptIn: true,
-          avatar: "🧭",
-          bio: "İstanbul'un gizli sokaklarını ve lezzetlerini keşfediyor."
-        }
-      ],
-      visitedByUser: {
-        "demo-kasif": ["fatih-ayasofya", "karakoy-salt-galata", "kadikoy-moda-sahili"]
-      },
-      savedEventsByUser: {
-        "demo-kasif": ["ev-pera-uzun-cuma"]
-      },
-      reviewsByPlace: SEED_REVIEWS,
-      photosByPlace: SEED_PHOTOS,
+      currentUser: null,
+      users: [],
+      visitedByUser: {},
+      savedEventsByUser: {},
+      reviewsByPlace: {},
+      photosByPlace: {},
       userReactions: {},
       photoVotesByUser: {}
     };
+  }
+
+  function sameItems(a, b) {
+    return a.length === b.length && a.every((x) => b.includes(x));
+  }
+
+  // Eski kayıtlardan şifreleri, ödül alanlarını ve hazır (sahte) içeriği siler.
+  // Kullanıcının kendi eklediği her şey korunur.
+  function cleanLegacyState(saved) {
+    const isObject = (x) => x && typeof x === "object" && !Array.isArray(x);
+    const next = { ...getDefaultState(), ...saved };
+    next.users = Array.isArray(next.users) ? next.users.filter(isObject) : [];
+    ["visitedByUser", "savedEventsByUser", "reviewsByPlace", "photosByPlace"].forEach((key) => {
+      if (!isObject(next[key])) next[key] = {};
+      next[key] = Object.fromEntries(Object.entries(next[key]).filter(([, list]) => Array.isArray(list)));
+    });
+    ["userReactions", "photoVotesByUser"].forEach((key) => {
+      if (!isObject(next[key])) next[key] = {};
+      next[key] = Object.fromEntries(Object.entries(next[key]).filter(([k]) => !k.includes(":seed-")));
+    });
+    ["reviewsByPlace", "photosByPlace"].forEach((key) => {
+      const kept = Object.entries(next[key])
+        .map(([placeId, list]) => [placeId, list.filter((x) => isObject(x) && !String(x.id).startsWith("seed-"))])
+        .filter(([, list]) => list.length);
+      next[key] = Object.fromEntries(kept);
+    });
+
+    const cleanUser = (user) => {
+      const { password, prizeOptIn, membershipTier, ...rest } = user;
+      if (rest.email === LEGACY_DEMO_EMAIL) delete rest.email;
+      if (rest.bio === LEGACY_DEFAULT_BIO) rest.bio = "";
+      return rest;
+    };
+    const activeId = isObject(next.currentUser) ? next.currentUser.id : null;
+    if (activeId && !next.users.some((u) => u.id === activeId)) next.users.push(next.currentUser);
+    next.users = next.users.map(cleanUser);
+
+    // Demo hesap hiç kullanılmadıysa kaldırılır; kullanıldıysa sıradan bir yerel profil olarak kalır.
+    const authored = [...Object.values(next.reviewsByPlace), ...Object.values(next.photosByPlace)].flat();
+    const demoUntouched =
+      sameItems(next.visitedByUser[LEGACY_DEMO_ID] || [], LEGACY_DEMO_VISITED) &&
+      sameItems(next.savedEventsByUser[LEGACY_DEMO_ID] || [], LEGACY_DEMO_EVENTS) &&
+      !authored.some((x) => x.userId === LEGACY_DEMO_ID);
+    if (demoUntouched) {
+      next.users = next.users.filter((u) => u.id !== LEGACY_DEMO_ID);
+      delete next.visitedByUser[LEGACY_DEMO_ID];
+      delete next.savedEventsByUser[LEGACY_DEMO_ID];
+    }
+
+    next.currentUser = next.users.find((u) => u.id === activeId) || null;
+    return next;
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return getDefaultState();
-      const parsed = JSON.parse(raw);
-      const merged = { ...getDefaultState(), ...parsed };
-      if (merged.photosByPlace && merged.photosByPlace["galata-kulesi"]) {
-        merged.photosByPlace["galata-kulesi"].forEach((ph) => {
-          if (ph.id === "seed-ph2") ph.dataUrl = SEED_PHOTOS["galata-kulesi"][0].dataUrl;
-        });
-      }
-      return merged;
-    } catch {
+      const cleaned = cleanLegacyState(JSON.parse(raw));
+      const json = JSON.stringify(cleaned);
+      if (json !== raw) localStorage.setItem(STORAGE_KEY, json);
+      return cleaned;
+    } catch (err) {
+      console.warn("Kayıtlı veriler okunamadı:", err);
       return getDefaultState();
     }
   }
 
   let state = loadState();
 
-  function saveState() {
+  const msg = (key) => window.AppI18n.t(key);
+
+  function writeState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch (err) {
       console.warn("Depolama limiti uyarısı:", err);
+      return false;
     }
+  }
+
+  function saveState() {
+    const ok = writeState();
+    if (!ok) window.AppUI.showToast(msg("errStorageFull"));
+    return ok;
   }
 
   function getUserId() {
@@ -230,55 +135,27 @@
     getCurrentUser: () => state.currentUser,
     getAllUsers: () => state.users,
 
-    loginDemo: () => {
-      state.currentUser = state.users[0];
-      saveState();
-      return state.currentUser;
-    },
-
-    registerUser: ({ name, fullName, email, phone, socialHandle, password, membershipTier, prizeOptIn, avatar, bio }) => {
+    // Şifre istemez: profil yalnızca bu cihazdaki verileri ayırmaya yarar.
+    createProfile: ({ name, avatar, bio }) => {
       const cleanName = (name || "").trim();
-      if (!cleanName) throw new Error("Lütfen bir kullanıcı adı girin.");
-      const cleanEmail = (email || "").trim();
-      if (membershipTier === "pro" && !cleanEmail) {
-        throw new Error("Ödül bildirimleri için lütfen geçerli bir e-posta adresi girin.");
-      }
+      if (!cleanName) throw new Error(msg("errNameRequired"));
       const id = "user-" + Date.now();
       const newUser = {
         id,
         name: cleanName,
-        fullName: (fullName || cleanName).trim(),
-        email: cleanEmail,
-        phone: (phone || "").trim(),
-        socialHandle: (socialHandle || "").trim(),
-        password: password || "",
-        membershipTier: membershipTier || "pro",
-        prizeOptIn: prizeOptIn !== false,
         joinedAt: new Date().toISOString().slice(0, 10),
         avatar: avatar || "🧭",
-        bio: (bio || "İstanbul'u adım adım keşfeden Pro Kaşif.").trim()
+        bio: (bio || "").trim()
       };
       state.users.push(newUser);
       state.currentUser = newUser;
-      if (!state.visitedByUser[id]) state.visitedByUser[id] = [];
-      if (!state.savedEventsByUser[id]) state.savedEventsByUser[id] = [];
+      // Misafirken işaretlenenler yeni profile taşınır
+      state.visitedByUser[id] = state.visitedByUser.guest || [];
+      state.savedEventsByUser[id] = state.savedEventsByUser.guest || [];
+      delete state.visitedByUser.guest;
+      delete state.savedEventsByUser.guest;
       saveState();
       return newUser;
-    },
-
-    loginUser: (identifier, password) => {
-      const q = (identifier || "").trim().toLowerCase();
-      if (!q) throw new Error("Kullanıcı adı veya e-posta girin.");
-      const found = state.users.find(
-        (u) => u.name.toLowerCase() === q || (u.email && u.email.toLowerCase() === q)
-      );
-      if (!found) throw new Error("Bu bilgilere ait kayıtlı üye bulunamadı.");
-      if (found.password && found.password !== password) {
-        throw new Error("Şifre hatalı.");
-      }
-      state.currentUser = found;
-      saveState();
-      return found;
     },
 
     switchUser: (userId) => {
@@ -350,9 +227,9 @@
     },
 
     addReview: (placeId, { rating, text }) => {
-      if (!state.currentUser) throw new Error("Yorum yapmak için giriş yapmalısınız.");
+      if (!state.currentUser) throw new Error(msg("errProfileForReview"));
       const cleanText = (text || "").trim();
-      if (!cleanText) throw new Error("Lütfen düşüncenizi yazın.");
+      if (!cleanText) throw new Error(msg("errReviewEmpty"));
       if (!state.reviewsByPlace[placeId]) state.reviewsByPlace[placeId] = [];
       const review = {
         id: "rev-" + Date.now(),
@@ -367,7 +244,10 @@
         hearts: 0
       };
       state.reviewsByPlace[placeId].unshift(review);
-      saveState();
+      if (!writeState()) {
+        state.reviewsByPlace[placeId].shift();
+        throw new Error(msg("errReviewNotSaved"));
+      }
       return review;
     },
 
@@ -441,7 +321,7 @@
     },
 
     addPhoto: (placeId, { dataUrl, caption }) => {
-      if (!state.currentUser) throw new Error("Fotoğraf eklemek için giriş yapmalısınız.");
+      if (!state.currentUser) throw new Error(msg("errProfileForPhoto"));
       if (!state.photosByPlace[placeId]) state.photosByPlace[placeId] = [];
       const photo = {
         id: "ph-" + Date.now(),
@@ -449,13 +329,17 @@
         author: state.currentUser.name,
         avatar: state.currentUser.avatar,
         dataUrl,
-        caption: (caption || "").trim() || "Kaşif karesi",
+        caption: (caption || "").trim() || msg("defaultCaption"),
         date: new Date().toISOString().slice(0, 10),
         ratingSum: 0,
         ratingCount: 0
       };
       state.photosByPlace[placeId].unshift(photo);
-      saveState();
+      // Yer kalmadıysa fotoğrafı eklenmiş gibi gösterme: geri al ve kullanıcıya söyle
+      if (!writeState()) {
+        state.photosByPlace[placeId].shift();
+        throw new Error(msg("errPhotoNotSaved"));
+      }
       return photo;
     },
 
@@ -489,7 +373,7 @@
     },
 
     ratePhoto: (placeId, photoId, score) => {
-      if (!state.currentUser) throw new Error("Fotoğrafa puan vermek için giriş yapmalısınız.");
+      if (!state.currentUser) throw new Error(msg("errProfileForRating"));
       const list = state.photosByPlace[placeId] || [];
       const ph = list.find((x) => x.id === photoId);
       if (!ph) return;
@@ -555,7 +439,7 @@
         { id: "nature", title: en ? "🌲 Nature & Park Friend" : "🌲 Doğa & Koru Dostu", desc: en ? "12+ Nature & Parks" : "12+ Doğa & Park alanı gez", howTo: en ? "Visit 12 parks, groves, or coastal trails in 'Nature & Parks'." : "'Doğa & Park' kategorisindeki koru, sahil veya parklardan 12 tanesini gez.", current: Math.min(natureCount, 12), target: 12, actionTab: "explore", unlocked: natureCount >= 12 },
         { id: "library", title: en ? "📚 Book & Library Friend" : "📚 Kitap & Kütüphane Dostu", desc: en ? "6+ Libraries" : "6+ Kütüphane ziyaret et", howTo: en ? "Mark at least 6 places in the 'Libraries' category as Visited." : "'Kütüphane' kategorisinden en az 6 mekanı 'Gezdim' olarak işaretle.", current: Math.min(libraryCount, 6), target: 6, actionTab: "explore", unlocked: libraryCount >= 6 },
         { id: "gurme", title: en ? "🍽️ Istanbul Foodie" : "🍽️ İstanbul Gurmesi", desc: en ? "8+ Local Flavors" : "8+ meşhur lezzet durağı", howTo: en ? "Experience at least 8 iconic food stops in 'Local Flavors'." : "'Meşhur Lezzet' kategorisindeki duraklardan en az 8 tanesini deneyimle.", current: Math.min(foodCount, 8), target: 8, actionTab: "explore", unlocked: foodCount >= 8 },
-        { id: "photo", title: en ? "📸 Memory Hunter" : "📸 Anı Avcısı", desc: en ? "Share 3+ photos" : "Kendi hesabınla 3+ fotoğraf paylaş", howTo: en ? "Upload at least 3 of your own photos via Photo Album or any place page." : "Fotoğraf Albümüm sekmesinden veya mekan detaylarından kendi çektiğin en az 3 fotoğraf paylaş.", current: Math.min(userPhotos, 3), target: 3, actionTab: "album", unlocked: userPhotos >= 3 }
+        { id: "photo", title: en ? "📸 Memory Hunter" : "📸 Anı Avcısı", desc: en ? "Add 3+ photos" : "Albümüne 3+ fotoğraf ekle", howTo: en ? "Add at least 3 of your own photos via Photo Album or any place page." : "Fotoğraf Albümüm sekmesinden veya mekan detaylarından kendi çektiğin en az 3 fotoğrafı ekle.", current: Math.min(userPhotos, 3), target: 3, actionTab: "album", unlocked: userPhotos >= 3 }
       ];
     }
   };

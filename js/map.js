@@ -1,9 +1,8 @@
-﻿// Profesyonel İstanbul Harita Modülü (Katman Seçici + Kümeleme + Mesafe + Canlı Liste)
+// Profesyonel İstanbul Harita Modülü (Katman Seçici + Mesafe + Canlı Liste)
 
 (function () {
   let map = null;
   let tileLayer = null;
-  let clusterLayer = null;
   let plainMarkersLayer = null;
   let districtsLayer = null;
   let routeLayer = null;
@@ -12,7 +11,8 @@
   let currentBasemap = "osm";
   let userCoords = null;
   let markersById = {};
-  let activeMarkersGroup = null;
+  let activeRoute = null;
+  let openPopupId = null;
 
   const mapFilters = {
     onlyFree: false,
@@ -27,7 +27,8 @@
     },
     clean: {
       url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-      attr: "&copy; Esri"
+      attr: "&copy; Esri",
+      maxNativeZoom: 16
     },
     sat: {
       url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -35,7 +36,27 @@
     }
   };
 
-  const ISTANBUL_BOUNDS = L.latLngBounds([40.72, 27.85], [41.62, 30.05]);
+  const ISTANBUL_BOUNDS = [
+    [40.72, 27.85],
+    [41.62, 30.05]
+  ];
+
+  const t = (key, vars) => window.AppI18n.t(key, vars);
+  const esc = (text) => window.AppUI.escapeHtml(text);
+  const jsArg = (value) => window.AppUI.jsArg(value);
+  // Sistemde "hareketi azalt" açıksa harita animasyonsuz geçiş yapar
+  const animate = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function progressText(prog) {
+    return `${t("mapDiscovery")} ${prog.count}/${prog.total} (${window.AppI18n.pct(prog.pct)})`;
+  }
+
+  function addBasemap(key) {
+    const base = BASEMAPS[key];
+    if (tileLayer) tileLayer.remove();
+    tileLayer = L.tileLayer(base.url, { attribution: base.attr, maxZoom: 19, maxNativeZoom: base.maxNativeZoom || 19 }).addTo(map);
+    map.getContainer().classList.toggle("basemap-sat", key === "sat");
+  }
 
   const CAT_ICONS = {
     "Müze & Saray": "🏛️",
@@ -113,10 +134,6 @@
     });
   }
 
-  function createClusterGroup() {
-    return L.layerGroup();
-  }
-
   function renderSidebarPlacesList(filteredPlaces, visitedSet) {
     const listEl = document.getElementById("mapPlacesList");
     const countEl = document.getElementById("mapPlacesCount");
@@ -133,7 +150,7 @@
     }
 
     if (!sorted.length) {
-      const msg = window.AppI18n ? window.AppI18n.t("mapNoPlaces") : "Bu filtreye uygun mekan bulunamadı.";
+      const msg = t("mapNoPlaces");
       listEl.innerHTML = `<p style="font-size:0.82rem;color:var(--text-muted);padding:0.75rem;">${msg}</p>`;
       return;
     }
@@ -141,7 +158,7 @@
     listEl.innerHTML = sorted
       .slice(0, 80)
       .map((rawP) => {
-        const p = window.AppI18n ? window.AppI18n.tPlace(rawP) : rawP;
+        const p = window.AppI18n.tPlace(rawP);
         const isVis = visitedSet.has(p.id);
         const icon = CAT_ICONS[rawP.category] || "📍";
         const distBadge = userCoords
@@ -149,21 +166,16 @@
               haversineKm(userCoords[0], userCoords[1], p.coords[0], p.coords[1])
             )}</span>`
           : "";
-        const freeLbl = window.AppI18n ? window.AppI18n.t("freeLabel") : "Ücretsiz";
-        const muzeLbl = window.AppI18n ? window.AppI18n.t("muzekartLabel") : "Müzekart";
-        const paidLbl = window.AppI18n ? window.AppI18n.t("paidLabel") : "Ücretli";
-        const visTxt = window.AppI18n ? window.AppI18n.t("mapStatusVisited") : "✓ Gezildi";
-        const markTxt = window.AppI18n ? window.AppI18n.t("markVisitedBtn") : "Gezdim";
         return `
-          <div class="map-place-item ${isVis ? "visited" : ""}" onclick="window.IstanbulMap.focusPlace('${p.id}')">
+          <div class="map-place-item ${isVis ? "visited" : ""}" onclick="window.IstanbulMap.focusPlace(${jsArg(p.id)})">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-              <strong style="font-size:0.84rem;">${icon} ${p.name}</strong>
-              <button class="btn btn-sm ${isVis ? "btn-emerald" : "btn-emerald-outline"}" style="padding:2px 7px;font-size:0.7rem;" onclick="event.stopPropagation(); window.AppUI.toggleVisited('${p.id}')">
-                ${isVis ? visTxt : markTxt}
+              <button type="button" class="link-btn" style="font-size:0.84rem;font-weight:700;text-decoration:none;" data-fk="map-place:${esc(p.id)}">${icon} ${esc(p.name)}</button>
+              <button class="btn btn-sm ${isVis ? "btn-emerald" : "btn-emerald-outline"}" style="padding:2px 7px;font-size:0.7rem;" data-fk="map-visit:${esc(p.id)}" aria-pressed="${isVis}" aria-label="${t("markVisitedBtn")}: ${esc(p.name)}" onclick="event.stopPropagation(); window.AppUI.toggleVisited(${jsArg(p.id)})">
+                ${isVis ? t("mapStatusVisited") : t("markVisitedBtn")}
               </button>
             </div>
             <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">
-              ${p.district} • ⭐ ${p.googleRating} • ${p.isFree ? freeLbl : p.muzekartValid ? muzeLbl : paidLbl} ${distBadge}
+              ${esc(p.district)} • ⭐ ${p.googleRating} • ${p.isFree ? t("freeLabel") : p.muzekartValid ? t("muzekartLabel") : t("paidLabel")} ${distBadge}
             </div>
           </div>
         `;
@@ -175,9 +187,13 @@
     filters: mapFilters,
 
     init: function () {
-      if (map || typeof L === "undefined") return;
+      if (map) return;
       const el = document.getElementById("istanbulMap");
       if (!el) return;
+      if (typeof L === "undefined") {
+        el.innerHTML = `<p class="map-unavailable">${t("mapUnavailable")}</p>`;
+        return;
+      }
 
       map = L.map("istanbulMap", {
         center: [41.035, 28.985],
@@ -189,17 +205,16 @@
         zoomControl: true
       });
 
-      tileLayer = L.tileLayer(BASEMAPS[currentBasemap].url, {
-        attribution: BASEMAPS[currentBasemap].attr,
-        maxZoom: 19
-      }).addTo(map);
+      addBasemap(currentBasemap);
 
       districtsLayer = L.layerGroup().addTo(map);
       routeLayer = L.layerGroup().addTo(map);
       userLocationLayer = L.layerGroup().addTo(map);
-      clusterLayer = createClusterGroup().addTo(map);
       plainMarkersLayer = L.layerGroup().addTo(map);
-      activeMarkersGroup = plainMarkersLayer;
+
+      map.on("popupclose", () => {
+        openPopupId = null;
+      });
 
       let lastCompact = map.getZoom() < 13;
       map.on("zoomend", () => {
@@ -214,9 +229,9 @@
     },
 
     setBasemap: function (key) {
-      if (!BASEMAPS[key] || !map || !tileLayer) return;
+      if (!BASEMAPS[key]) return;
       currentBasemap = key;
-      tileLayer.setUrl(BASEMAPS[key].url);
+      if (map) addBasemap(key);
     },
 
     updateTheme: function () {},
@@ -234,7 +249,7 @@
         sel.value = "all";
         this.refresh();
       }
-      map.flyTo([41.035, 28.985], 11, { duration: 0.75 });
+      map.flyTo([41.035, 28.985], 11, { animate: animate(), duration: 0.75 });
     },
 
     toggleRegions: function () {
@@ -245,10 +260,10 @@
 
     locateUser: function () {
       if (!map || !navigator.geolocation) {
-        window.AppUI.showToast("⚠️ Tarayıcın konum servisini desteklemiyor.");
+        window.AppUI.showToast("⚠️ " + t("errNoGeolocation"));
         return;
       }
-      window.AppUI.showToast("📍 Konumun aranıyor...");
+      window.AppUI.showToast(t("toastLocating"));
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const { latitude, longitude } = pos.coords;
@@ -261,12 +276,12 @@
             fillColor: "#2563eb",
             fillOpacity: 1
           }).addTo(userLocationLayer);
-          me.bindPopup("<strong>📍 Şu An Buradasın</strong><br/><small>Mekanlar mesafeye göre sıralandı.</small>").openPopup();
-          map.flyTo([latitude, longitude], 14, { duration: 0.8 });
+          me.bindPopup(`<strong>${t("mapYouAreHere")}</strong><br/><small>${t("mapSortedByDistance")}</small>`).openPopup();
+          map.flyTo([latitude, longitude], 14, { animate: animate(), duration: 0.8 });
           this.refresh();
         },
         () => {
-          window.AppUI.showToast("⚠️ Konum izni verilmedi veya konum alınamadı.");
+          window.AppUI.showToast("⚠️ " + t("errLocation"));
         },
         { enableHighAccuracy: true, timeout: 6000 }
       );
@@ -284,18 +299,18 @@
         const polyLayer = L.geoJSON(geom);
         const b = polyLayer.getBounds();
         if (b && b.isValid()) {
-          map.fitBounds(b.pad(0.08), { maxZoom: 15, animate: true, duration: 0.75 });
+          map.fitBounds(b.pad(0.08), { maxZoom: 15, animate: animate(), duration: 0.75 });
           return;
         }
       }
       const dPlaces = window.ISTANBUL_PLACES.filter((p) => p.district === districtId);
       if (dPlaces.length >= 2) {
         const bounds = L.latLngBounds(dPlaces.map((p) => p.coords));
-        map.fitBounds(bounds.pad(0.25), { maxZoom: 15, animate: true, duration: 0.75 });
+        map.fitBounds(bounds.pad(0.25), { maxZoom: 15, animate: animate(), duration: 0.75 });
       } else {
         const d = window.ISTANBUL_DISTRICTS.find((x) => x.id === districtId);
         if (d) {
-          map.flyTo(d.center, Math.max(13, d.zoom), { duration: 0.75 });
+          map.flyTo(d.center, Math.max(13, d.zoom), { animate: animate(), duration: 0.75 });
         }
       }
     },
@@ -306,22 +321,15 @@
       const place = window.ISTANBUL_PLACES.find((p) => p.id === placeId);
       if (!place) return;
 
-      if (marker && activeMarkersGroup === clusterLayer && typeof clusterLayer.zoomToShowLayer === "function") {
-        clusterLayer.zoomToShowLayer(marker, () => {
-          map.flyTo(place.coords, 16, { duration: 0.5 });
-          marker.openPopup();
-        });
-      } else {
-        map.flyTo(place.coords, 16, { duration: 0.5 });
-        if (marker) marker.openPopup();
-      }
+      map.flyTo(place.coords, 16, { animate: animate(), duration: 0.5 });
+      if (marker) marker.openPopup();
     },
 
-    showRoute: function (placeIds, routeTitle) {
+    showRoute: function (route) {
       this.init();
       if (!map || !routeLayer) return;
       routeLayer.clearLayers();
-      const coords = placeIds
+      const coords = route.placeIds
         .map((id) => window.ISTANBUL_PLACES.find((p) => p.id === id))
         .filter(Boolean)
         .map((p) => p.coords);
@@ -333,39 +341,44 @@
           dashArray: "10, 8",
           opacity: 0.95
         }).addTo(routeLayer);
-        map.fitBounds(line.getBounds(), { padding: [60, 60] });
+        map.fitBounds(line.getBounds(), { padding: [60, 60], animate: animate() });
 
-        const banner = document.getElementById("mapRouteBanner");
-        const titleEl = document.getElementById("mapRouteTitle");
-        if (banner && titleEl) {
-          titleEl.textContent = `🗺️ ${routeTitle || "Aktif Rota"} (${coords.length} durak)`;
-          banner.classList.remove("hidden");
-        }
+        activeRoute = route;
+        this.updateRouteBanner();
       }
+    },
+
+    updateRouteBanner: function () {
+      document.getElementById("mapRouteBanner").classList.toggle("hidden", !activeRoute);
+      if (!activeRoute) return;
+      document.getElementById("mapRouteTitle").textContent = t("mapRouteBanner", {
+        name: window.AppI18n.tRoute(activeRoute).title,
+        count: activeRoute.placeIds.length
+      });
     },
 
     clearRoute: function () {
       if (routeLayer) routeLayer.clearLayers();
-      const banner = document.getElementById("mapRouteBanner");
-      if (banner) banner.classList.add("hidden");
+      activeRoute = null;
+      this.updateRouteBanner();
     },
 
     refresh: function () {
       if (!map) return;
+      const reopenId = openPopupId; // yeniden çizim açık balonu kapatmasın
       districtsLayer.clearLayers();
-      clusterLayer.clearLayers();
       plainMarkersLayer.clearLayers();
       markersById = {};
+      this.updateRouteBanner();
 
       const districtFilter = document.getElementById("mapDistrictFilter")?.value || "all";
       const categoryFilter = document.getElementById("mapCategoryFilter")?.value || "all";
-      const searchQ = (document.getElementById("mapSearchInput")?.value || "").trim().toLowerCase();
+      const searchQ = window.AppI18n.normalize((document.getElementById("mapSearchInput")?.value || "").trim());
       const visitedSet = new Set(window.AppStore.getVisitedIds());
 
       // Sayısız, göze hoş gelen görünüm: uzaklaşınca sade noktalar, yakınlaşınca veya ilçe seçince kategori ikonları
       const isSingleDistrict = districtFilter !== "all";
       const compactMode = !isSingleDistrict && map.getZoom() < 13;
-      activeMarkersGroup = plainMarkersLayer;
 
       // Global ilerleme barını güncelle
       const total = window.ISTANBUL_PLACES.length;
@@ -393,7 +406,7 @@
               }
             }).addTo(districtsLayer);
             poly.bindTooltip(
-              `📍 <strong>${d.name} İlçesi</strong> (${d.side})<br/>Keşif: ${prog.count}/${prog.total} (%${prog.pct})`,
+              `📍 <strong>${esc(d.name)}</strong> (${window.AppI18n.tSide(d.side)})<br/>${progressText(prog)}`,
               { direction: "top", sticky: true }
             );
           } else {
@@ -427,7 +440,7 @@
           });
 
           poly.bindTooltip(
-            `🗺️ <strong>${d.name}</strong> (${d.side})<br/>Keşif: ${prog.count}/${prog.total} (%${prog.pct})`,
+            `🗺️ <strong>${esc(d.name)}</strong> (${window.AppI18n.tSide(d.side)})<br/>${progressText(prog)}`,
             { direction: "top", sticky: true }
           );
         } else if (prog.count > 0) {
@@ -439,7 +452,7 @@
             fillOpacity: 0.14 + (prog.pct / 100) * 0.25
           }).addTo(districtsLayer);
           halo.bindTooltip(
-            `🌿 <strong>${d.name}</strong> (${d.side})<br/>Keşif: ${prog.count}/${prog.total} (%${prog.pct})`,
+            `🌿 <strong>${esc(d.name)}</strong> (${window.AppI18n.tSide(d.side)})<br/>${progressText(prog)}`,
             { direction: "top", sticky: true }
           );
         }
@@ -455,53 +468,45 @@
         if (mapFilters.onlyMuzekart && !place.muzekartValid) return;
         if (mapFilters.onlyVisited && !isVisited) return;
 
-        if (searchQ) {
-          const hay = `${place.name} ${place.district} ${place.category} ${place.nearbyFood} ${place.transport}`.toLowerCase();
-          if (!hay.includes(searchQ)) return;
-        }
+        if (searchQ && !window.AppI18n.placeSearchText(place).includes(searchQ)) return;
 
         filteredPlaces.push(place);
 
         const marker = L.marker(place.coords, {
           icon: createMarkerIcon(place, isVisited, compactMode)
         });
-        marker.bindTooltip(`${place.name} (${place.district})`, { direction: "top", offset: [0, -6] });
-
-        const tPlace = window.AppI18n ? window.AppI18n.tPlace(place) : place;
-        const tCat = window.AppI18n ? window.AppI18n.tCategory(place.category) : place.category;
+        const tPlace = window.AppI18n.tPlace(place);
+        marker.bindTooltip(`${esc(tPlace.name)} (${esc(tPlace.district)})`, { direction: "top", offset: [0, -6] });
+        const tCat = window.AppI18n.tCategory(place.category);
         const statusText = isVisited
-          ? `<span style="color:#10b981;font-weight:700;">${window.AppI18n ? window.AppI18n.t("mapStatusVisited") : "✓ Gezildi"}</span>`
-          : `<span style="color:#c99a2e;font-weight:700;">${window.AppI18n ? window.AppI18n.t("mapStatusUnvisited") : "○ Keşfedilmedi"}</span>`;
+          ? `<span style="color:#046c4e;font-weight:700;">${t("mapStatusVisited")}</span>`
+          : `<span style="color:#845d06;font-weight:700;">${t("mapStatusUnvisited")}</span>`;
 
-        const imgBlock = place.image
-          ? `<img src="${place.image}" alt="${tPlace.name}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block;" onerror="if(!this.dataset.fb&&this.src.indexOf('assets/places/')!==-1){this.dataset.fb='1';this.src=this.src.replace('assets/places/','');}else{this.style.display='none';}"/>`
-          : "";
+        const imgBlock = `<div class="popup-cover">${window.AppUI.placeImageHtml({ ...tPlace, category: place.category })}</div>`;
 
-        const detailBtnTxt = window.AppI18n ? window.AppI18n.t("mapDetailPhotoBtn") : "Detay & Fotoğraf";
-        const visBtnTxt = isVisited
-          ? (window.AppI18n ? window.AppI18n.t("visitedBtn") : "Gezildi ✓")
-          : (window.AppI18n ? window.AppI18n.t("markVisitedBtn") : "Gezdim");
+        const detailBtnTxt = t("mapDetailPhotoBtn");
+        const visBtnTxt = t(isVisited ? "visitedBtn" : "markVisitedBtn");
         const pricePill = place.isFree
-          ? `🎟️ ${window.AppI18n ? window.AppI18n.t("freeLabel") : "Ücretsiz"}`
-          : `💳 ${window.AppI18n ? window.AppI18n.t("paidLabel") : "Biletli"}`;
+          ? `🎟️ ${t("freeLabel")}`
+          : `💳 ${t("paidLabel")}`;
 
         const gmapsQuery = encodeURIComponent(`${place.name.split("&")[0].trim()}, ${place.district.split("&")[0].trim()}, İstanbul`);
         const popupHtml = `
           <div style="min-width:230px;max-width:260px;font-family:'Plus Jakarta Sans',sans-serif;">
             ${imgBlock}
-            <div style="font-size:11px;opacity:0.75;margin-bottom:2px;">${tPlace.district} • ${tCat}</div>
-            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${tPlace.name}</div>
+            <div style="font-size:11px;opacity:0.75;margin-bottom:2px;">${esc(tPlace.district)} • ${esc(tCat)}</div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${esc(tPlace.name)}</div>
             <div style="font-size:12px;margin-bottom:6px;">${statusText} • ⭐ ${place.googleRating} • ${pricePill}</div>
-            <div style="font-size:11px;margin-bottom:8px;opacity:0.85;">🚇 ${tPlace.transport}</div>
+            <div style="font-size:11px;margin-bottom:8px;opacity:0.85;">🚇 ${esc(tPlace.transport)}</div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button onclick="window.AppUI.openPlaceModal('${place.id}')" style="
+              <button type="button" data-fk="pop-detail:${esc(place.id)}" onclick="window.AppUI.openPlaceModal(${jsArg(place.id)})" style="
                 flex:1;padding:6px 8px;border:none;border-radius:8px;
                 background:#0c3b5e;color:#fff;font-weight:700;font-size:11px;cursor:pointer;">
                 ${detailBtnTxt}
               </button>
-              <button onclick="window.AppUI.toggleVisited('${place.id}')" style="
+              <button type="button" aria-pressed="${isVisited}" onclick="window.AppUI.toggleVisited(${jsArg(place.id)})" style="
                 padding:6px 8px;border:none;border-radius:8px;
-                background:${isVisited ? '#059669' : '#10b981'};color:#fff;font-weight:700;font-size:11px;cursor:pointer;">
+                background:${isVisited ? '#046c4e' : '#047857'};color:#fff;font-weight:700;font-size:11px;cursor:pointer;">
                 ${visBtnTxt}
               </button>
               <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" style="
@@ -513,10 +518,15 @@
           </div>
         `;
         marker.bindPopup(popupHtml, { autoPanPaddingTopLeft: [20, 105] });
+        marker.on("popupopen", () => {
+          openPopupId = place.id;
+        });
         markersById[place.id] = marker;
-        activeMarkersGroup.addLayer(marker);
+        plainMarkersLayer.addLayer(marker);
+        marker.getElement()?.setAttribute("aria-label", `${tPlace.name} (${tPlace.district})`);
       });
 
+      markersById[reopenId]?.openPopup();
       renderSidebarPlacesList(filteredPlaces, visitedSet);
     }
   };

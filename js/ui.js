@@ -1,4 +1,4 @@
-﻿// İstanbul Keşif Rehberi — Arayüz & Etkileşim Modülü
+// İstanbul Keşif Rehberi — Arayüz & Etkileşim Modülü
 
 (function () {
   function escapeHtml(str) {
@@ -10,6 +10,119 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Satır içi onclick'e güvenli metin argümanı: onclick="fn(${jsArg(id)})"
+  function jsArg(value) {
+    return escapeHtml(JSON.stringify(String(value)));
+  }
+
+  // Bir düğmenin seçili durumunu hem görsel hem ekran okuyucu için ayarlar
+  function setPressed(btn, on) {
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  }
+
+  // Yeniden çizimden sonra klavye odağını aynı düğmeye (data-fk) geri verir
+  function findByFocusKey(key) {
+    return key ? [...document.querySelectorAll("[data-fk]")].find((el) => el.dataset.fk === key && !el.closest("[inert]")) : null;
+  }
+
+  function keepFocus(render) {
+    const key = document.activeElement?.dataset?.fk;
+    render();
+    if (key && !document.activeElement?.dataset?.fk) findByFocusKey(key)?.focus({ preventScroll: true });
+  }
+
+  // ---- Modallar: odak taşıma, odağı içeride tutma, Escape ve geri dönüş ----
+  const modalStack = [];
+
+  function syncInert() {
+    const top = modalStack[modalStack.length - 1]?.backdrop;
+    document.querySelectorAll(".skip-link, .topbar, .main-container, .mobile-nav, .modal-backdrop").forEach((el) => {
+      el.inert = Boolean(top) && el !== top;
+    });
+    document.body.classList.toggle("modal-open", Boolean(top));
+  }
+
+  function showModal(backdropId, close) {
+    const backdrop = document.getElementById(backdropId);
+    if (modalStack.some((m) => m.backdrop === backdrop)) return;
+    const opener = document.activeElement;
+    modalStack.push({ backdrop, close, opener, openerKey: opener?.dataset?.fk });
+    backdrop.style.zIndex = String(1200 + modalStack.length);
+    backdrop.classList.remove("hidden");
+    backdrop.firstElementChild.scrollTop = 0;
+    syncInert();
+    backdrop.querySelector(".modal-close")?.focus();
+  }
+
+  function hideModal(backdropId) {
+    const idx = modalStack.findIndex((m) => m.backdrop.id === backdropId);
+    if (idx === -1) return;
+    const [{ backdrop, opener, openerKey }] = modalStack.splice(idx, 1);
+    backdrop.classList.add("hidden");
+    syncInert();
+    const target = opener?.isConnected && opener !== document.body ? opener : findByFocusKey(openerKey);
+    target?.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    // role="button" verilen kartlar Enter ve boşluk ile de çalışsın
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches?.('[role="button"]:not(button):not(a)') && !e.target.closest(".leaflet-container")) {
+      e.preventDefault();
+      e.target.click();
+      return;
+    }
+    const top = modalStack[modalStack.length - 1];
+    if (!top) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      top.close();
+    } else if (e.key === "Tab") {
+      const items = [...top.backdrop.querySelectorAll("a[href], button, input, select, textarea, [tabindex='0']")].filter(
+        (el) => !el.disabled && el.offsetParent !== null
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = top.backdrop.contains(document.activeElement);
+      if (e.shiftKey && (!inside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // ---- Mekan görselleri: görsel yoksa ya da yüklenemezse kategori yer tutucusu ----
+  function placeholderHtml(category) {
+    const cat = window.ISTANBUL_CATEGORIES.find((c) => c.id === category);
+    return `<div class="cover-placeholder" aria-hidden="true"><span>${cat ? cat.icon : "📍"}</span><small>${escapeHtml(window.AppI18n.tCategory(category))}</small></div>`;
+  }
+
+  function placeImageHtml(place, lazy = true) {
+    if (!place.image) return placeholderHtml(place.category);
+    return `<img src="${escapeHtml(place.image)}" alt="${escapeHtml(place.name)}" data-cover-cat="${escapeHtml(place.category)}" decoding="async" ${lazy ? 'loading="lazy"' : ""} />`;
+  }
+
+  document.addEventListener(
+    "error",
+    (e) => {
+      const category = e.target.dataset?.coverCat;
+      if (category) e.target.outerHTML = placeholderHtml(category);
+    },
+    true
+  );
+
+  function starsHtml(rating) {
+    return "★".repeat(Math.min(5, Math.max(1, Math.round(Number(rating) || 1))));
+  }
+
+  function dayOfYear(date) {
+    return Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 1)) / 86400000);
+  }
+
   function showToast(msg) {
     const container = document.getElementById("toastContainer");
     if (!container) return;
@@ -17,16 +130,16 @@
     toast.className = "toast";
     toast.textContent = msg;
     container.appendChild(toast);
-    setTimeout(() => toast.remove(), 3200);
+    setTimeout(() => toast.remove(), Math.max(3200, msg.length * 65));
   }
 
   function resizeImageFile(file, maxWidth = 900) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onerror = () => reject(new Error("Dosya okunamadı."));
+      reader.onerror = () => reject(new Error(window.AppI18n.t("errFileRead")));
       reader.onload = (e) => {
         const img = new Image();
-        img.onerror = () => reject(new Error("Geçersiz görsel dosyası."));
+        img.onerror = () => reject(new Error(window.AppI18n.t("errImageInvalid")));
         img.onload = () => {
           const scale = Math.min(1, maxWidth / img.width);
           const canvas = document.createElement("canvas");
@@ -60,12 +173,20 @@
   window.AppUI = {
     filterState,
     showToast,
+    escapeHtml,
+    jsArg,
+    setPressed,
+    placeImageHtml,
+    closeAllModals: function () {
+      while (modalStack.length) modalStack[modalStack.length - 1].close();
+    },
 
     syncThemeUI: function () {
       const theme = window.AppStore.getTheme();
       document.documentElement.setAttribute("data-theme", theme);
       const icon = document.getElementById("themeIcon");
       if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0d1d2f" : "#ffffff");
       window.IstanbulMap.updateTheme();
     },
 
@@ -105,7 +226,7 @@
       }
 
       // Günün önerisi
-      const dayIndex = new Date().getDate() % window.ISTANBUL_PLACES.length;
+      const dayIndex = dayOfYear(new Date()) % window.ISTANBUL_PLACES.length;
       const rawPick = window.ISTANBUL_PLACES[dayIndex];
       const pick = rawPick ? window.AppI18n.tPlace(rawPick) : null;
       if (pick) {
@@ -121,15 +242,15 @@
       const dBar = document.getElementById("districtFilterBar");
       const mapDSel = document.getElementById("mapDistrictFilter");
       if (dBar) {
-        const chips = [`<button class="chip ${filterState.district === "all" ? "active" : ""}" data-district="all">${t("allDistrictsChip", { count: window.ISTANBUL_DISTRICTS.length })}</button>`];
+        const chips = [`<button class="chip ${filterState.district === "all" ? "active" : ""}" data-district="all" data-fk="district:all" aria-pressed="${filterState.district === "all"}">${t("allDistrictsChip", { count: window.ISTANBUL_DISTRICTS.length })}</button>`];
         window.ISTANBUL_DISTRICTS.forEach((d) => {
-          chips.push(`<button class="chip ${filterState.district === d.id ? "active" : ""}" data-district="${escapeHtml(d.id)}">${escapeHtml(d.id)}</button>`);
+          chips.push(`<button class="chip ${filterState.district === d.id ? "active" : ""}" data-district="${escapeHtml(d.id)}" data-fk="district:${escapeHtml(d.id)}" aria-pressed="${filterState.district === d.id}">${escapeHtml(d.id)}</button>`);
         });
         dBar.innerHTML = chips.join("");
         dBar.querySelectorAll(".chip").forEach((btn) => {
           btn.onclick = () => {
             filterState.district = btn.dataset.district;
-            this.renderFilterBars();
+            keepFocus(() => this.renderFilterBars());
             this.renderPlaces();
           };
         });
@@ -147,16 +268,16 @@
       const cBar = document.getElementById("categoryFilterBar");
       const mapCSel = document.getElementById("mapCategoryFilter");
       if (cBar) {
-        const chips = [`<button class="chip ${filterState.category === "all" ? "active" : ""}" data-cat="all">${t("allChip")}</button>`];
+        const chips = [`<button class="chip ${filterState.category === "all" ? "active" : ""}" data-cat="all" data-fk="cat:all" aria-pressed="${filterState.category === "all"}">${t("allChip")}</button>`];
         window.ISTANBUL_CATEGORIES.forEach((c) => {
           const cLabel = window.AppI18n.tCategory(c.id);
-          chips.push(`<button class="chip ${filterState.category === c.id ? "active" : ""}" data-cat="${escapeHtml(c.id)}">${c.icon} ${escapeHtml(cLabel)}</button>`);
+          chips.push(`<button class="chip ${filterState.category === c.id ? "active" : ""}" data-cat="${escapeHtml(c.id)}" data-fk="cat:${escapeHtml(c.id)}" aria-pressed="${filterState.category === c.id}">${c.icon} ${escapeHtml(cLabel)}</button>`);
         });
         cBar.innerHTML = chips.join("");
         cBar.querySelectorAll(".chip").forEach((btn) => {
           btn.onclick = () => {
             filterState.category = btn.dataset.cat;
-            this.renderFilterBars();
+            keepFocus(() => this.renderFilterBars());
             this.renderPlaces();
           };
         });
@@ -177,7 +298,7 @@
 
     getFilteredPlaces: function () {
       const visitedSet = new Set(window.AppStore.getVisitedIds());
-      const q = filterState.search.trim().toLowerCase();
+      const q = window.AppI18n.normalize(filterState.search.trim());
 
       let list = window.ISTANBUL_PLACES.filter((p) => {
         if (filterState.district !== "all" && p.district !== filterState.district) return false;
@@ -186,12 +307,7 @@
         if (filterState.onlyMuzekart && !p.muzekartValid) return false;
         if (filterState.onlyUnvisited && visitedSet.has(p.id)) return false;
 
-        if (q) {
-          const tp = window.AppI18n ? window.AppI18n.tPlace(p) : p;
-          const catEn = window.AppI18n ? window.AppI18n.tCategory(p.category) : p.category;
-          const hay = `${p.name} ${tp.name} ${p.district} ${p.category} ${catEn} ${p.summary} ${tp.summary} ${p.transport} ${tp.transport} ${p.nearbyFood} ${tp.nearbyFood} ${p.tags.join(" ")}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !window.AppI18n.placeSearchText(p).includes(q)) return false;
         return true;
       });
 
@@ -223,7 +339,7 @@
       if (!list.length) {
         grid.innerHTML = `<div class="kit-card" style="grid-column:1/-1;text-align:center;padding:2.5rem;">
           <h3>${t("noPlaceFoundTitle")}</h3>
-          <p style="margin-top:0.5rem;">${t("noPlaceFoundDesc")}</p>
+          <p style="margin-top:0.5rem;">${t("noPlaceFoundDesc", { count: window.ISTANBUL_PLACES.length })}</p>
         </div>`;
         return;
       }
@@ -234,13 +350,9 @@
         const reviewsCount = window.AppStore.getReviews(p.id).length;
         const photosCount = window.AppStore.getPhotos(p.id).length;
 
-        const coverHtml = p.image
-          ? `<div class="place-card-cover"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="if(!this.dataset.fb&&this.src.indexOf('assets/places/')!==-1){this.dataset.fb='1';this.src=this.src.replace('assets/places/','');}else{this.parentElement.style.display='none';}" /></div>`
-          : "";
-
         return `
-          <article class="place-card ${isVisited ? "is-visited" : ""}" onclick="window.AppUI.openPlaceModal('${p.id}')">
-            ${coverHtml}
+          <article class="place-card ${isVisited ? "is-visited" : ""}" onclick="window.AppUI.openPlaceModal(${jsArg(p.id)})">
+            <div class="place-card-cover">${placeImageHtml({ ...p, category: rawP.category })}</div>
             <div class="place-card-banner">
               <div class="place-badges">
                 <span class="badge badge-district">${escapeHtml(p.district)}</span>
@@ -249,7 +361,7 @@
                   ${p.isFree ? t("freeLabel") : (p.muzekartValid ? t("muzekartLabel") : t("paidLabel"))}
                 </span>
               </div>
-              <span class="rating-box" title="Google Rating">⭐ ${p.googleRating}</span>
+              <span class="rating-box" title="${t("googleRatingLabel")}">⭐ ${p.googleRating}</span>
             </div>
 
             <div class="place-card-body">
@@ -265,10 +377,10 @@
                 <span>📷 ${photosCount}</span>
               </div>
               <div class="card-actions">
-                <button class="btn btn-sm ${isVisited ? "btn-emerald" : "btn-emerald-outline"}" onclick="event.stopPropagation(); window.AppUI.toggleVisited('${p.id}')">
+                <button class="btn btn-sm ${isVisited ? "btn-emerald" : "btn-emerald-outline"}" data-fk="card-visit:${escapeHtml(p.id)}" aria-pressed="${isVisited}" aria-label="${t("markVisitedBtn")}: ${escapeHtml(p.name)}" onclick="event.stopPropagation(); window.AppUI.toggleVisited(${jsArg(p.id)})">
                   ${isVisited ? t("visitedBtn") : t("markVisitedBtn")}
                 </button>
-                <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation(); window.AppUI.openPlaceModal('${p.id}')">${t("detailBtn")}</button>
+                <button class="btn btn-sm btn-ghost" data-fk="card-detail:${escapeHtml(p.id)}" aria-label="${t("detailBtn")}: ${escapeHtml(p.name)}" onclick="event.stopPropagation(); window.AppUI.openPlaceModal(${jsArg(p.id)})">${t("detailBtn")}</button>
               </div>
             </div>
           </article>
@@ -279,15 +391,15 @@
     renderDistrictProgressSidebar: function () {
       const el = document.getElementById("districtProgressList");
       if (!el) return;
-      const q = (document.getElementById("mapDistrictSearch")?.value || "").trim().toLowerCase();
-      const filtered = window.ISTANBUL_DISTRICTS.filter((d) => !q || d.name.toLowerCase().includes(q));
+      const q = (document.getElementById("mapDistrictSearch")?.value || "").trim();
+      const filtered = window.ISTANBUL_DISTRICTS.filter((d) => window.AppI18n.normalize(d.name).includes(window.AppI18n.normalize(q)));
       el.innerHTML = filtered.map((d) => {
         const prog = window.AppStore.getDistrictProgress(d.id);
         return `
-          <div class="dp-item" onclick="window.IstanbulMap.focusDistrict('${d.id}')">
+          <div class="dp-item" role="button" tabindex="0" data-fk="dp:${escapeHtml(d.id)}" onclick="window.IstanbulMap.focusDistrict(${jsArg(d.id)})">
             <div class="dp-top">
               <span>${escapeHtml(d.id)}</span>
-              <span>${prog.count}/${prog.total} (%${prog.pct})</span>
+              <span>${prog.count}/${prog.total} (${window.AppI18n.pct(prog.pct)})</span>
             </div>
             <div class="dp-bar">
               <div class="dp-fill" style="width:${prog.pct}%"></div>
@@ -331,10 +443,10 @@
             <div class="place-meta-line"><span>🎟️</span><span>${escapeHtml(ev.priceNote)}</span></div>
             <div class="place-meta-line"><span>🚇</span><span>${escapeHtml(ev.transport)}</span></div>
             <div class="card-actions" style="margin-top:auto;padding-top:0.5rem;">
-              <button class="btn btn-sm ${isSaved ? "btn-emerald" : "btn-primary"}" onclick="window.AppUI.toggleEvent('${ev.id}')">
+              <button class="btn btn-sm ${isSaved ? "btn-emerald" : "btn-primary"}" data-fk="event:${escapeHtml(ev.id)}" aria-pressed="${isSaved}" onclick="window.AppUI.toggleEvent(${jsArg(ev.id)})">
                 ${isSaved ? t("addedToPlan") : t("addToPlan")}
               </button>
-              ${ev.placeId ? `<button class="btn btn-sm btn-ghost" onclick="window.AppUI.openPlaceModal('${ev.placeId}')">${t("seePlace")}</button>` : ""}
+              ${ev.placeId ? `<button class="btn btn-sm btn-ghost" data-fk="event-place:${escapeHtml(ev.id)}" onclick="window.AppUI.openPlaceModal(${jsArg(ev.placeId)})">${t("seePlace")}</button>` : ""}
             </div>
           </article>
         `;
@@ -358,10 +470,10 @@
           if (done) doneCount++;
           return `
             <li>
-              <span class="stop-num" style="${done ? "background:#10b981;" : ""}">${done ? "✓" : idx + 1}</span>
-              <span style="cursor:pointer;text-decoration:underline dotted;" onclick="window.AppUI.openPlaceModal('${p.id}')">
-                ${escapeHtml(p.name)} <small style="opacity:0.7;">(${escapeHtml(p.district)})</small>
-              </span>
+              <span class="stop-num" style="${done ? "background:#047857;color:#fff;" : ""}">${done ? "✓" : idx + 1}</span>
+              <button type="button" class="link-btn" data-fk="stop:${escapeHtml(r.id)}:${escapeHtml(p.id)}" onclick="window.AppUI.openPlaceModal(${jsArg(p.id)})">
+                ${escapeHtml(p.name)} <small>(${escapeHtml(p.district)})</small>
+              </button>
             </li>
           `;
         }).join("");
@@ -382,12 +494,12 @@
             <div style="margin:0.35rem 0 0.25rem;">
               <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:3px;">
                 <span>${t("routeProgress")}</span>
-                <span>${doneCount}/${totalStops} ${t("stopsLabel")} (%${pct})</span>
+                <span>${doneCount}/${totalStops} ${t("stopsLabel")} (${window.AppI18n.pct(pct)})</span>
               </div>
               <div class="dp-bar"><div class="dp-fill" style="width:${pct}%"></div></div>
             </div>
             <ul class="route-stops">${stopsHtml}</ul>
-            <button class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="window.AppUI.viewRouteOnMap('${r.id}')">
+            <button class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="window.AppUI.viewRouteOnMap(${jsArg(r.id)})">
               ${t("showRouteOnMap")}
             </button>
           </article>
@@ -409,9 +521,9 @@
       el.innerHTML = `
         <div class="journal-header-card">
           <div>
-            <h2>${user ? `${user.avatar} ${escapeHtml(user.name)} — ${t("journalTitleSuffix")}` : t("journalGuestTitle")}</h2>
+            <h2>${user ? `${escapeHtml(user.avatar)} ${escapeHtml(user.name)} — ${t("journalTitleSuffix")}` : t("journalGuestTitle")}</h2>
             <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;">
-              ${user ? escapeHtml(user.bio) : t("journalGuestBio")}
+              ${user ? escapeHtml(user.bio || t("defaultBio")) : t("journalGuestBio")}
             </p>
           </div>
           <div style="text-align:right;">
@@ -424,7 +536,7 @@
         <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.7rem;">${t("badgesHint")}</p>
         <div class="badges-row">
           ${achievements.map((a) => `
-            <button type="button" class="achievement-pill ${a.unlocked ? "unlocked" : ""}" data-badge-id="${a.id}" onclick="window.AppUI.showBadgeDetail('${a.id}')">
+            <button type="button" class="achievement-pill ${a.unlocked ? "unlocked" : ""}" data-badge-id="${a.id}" aria-pressed="false" onclick="window.AppUI.showBadgeDetail('${a.id}')">
               ${escapeHtml(a.title)}
             </button>
           `).join("")}
@@ -434,7 +546,7 @@
         <h3 style="margin-bottom:0.75rem;">${t("visitedPlacesTitle")} (${visitedPlaces.length})</h3>
         <div class="places-grid" style="margin-bottom:2rem;">
           ${visitedPlaces.length ? visitedPlaces.map((p) => `
-            <div class="kit-card" style="cursor:pointer;" onclick="window.AppUI.openPlaceModal('${p.id}')">
+            <div class="kit-card" style="cursor:pointer;" role="button" tabindex="0" data-fk="journal:${escapeHtml(p.id)}" onclick="window.AppUI.openPlaceModal(${jsArg(p.id)})">
               <div class="place-badges" style="margin-bottom:0.4rem;">
                 <span class="badge badge-emerald badge-free">${t("mapStatusVisited")}</span>
                 <span class="badge badge-district">${escapeHtml(p.district)}</span>
@@ -467,7 +579,9 @@
       if (!badge) return;
 
       document.querySelectorAll(".achievement-pill").forEach((btn) => {
-        btn.classList.toggle("selected", btn.dataset.badgeId === badgeId);
+        const selected = btn.dataset.badgeId === badgeId;
+        btn.classList.toggle("selected", selected);
+        btn.setAttribute("aria-pressed", String(selected));
       });
 
       const pct = badge.target ? Math.min(100, Math.round((badge.current / badge.target) * 100)) : 0;
@@ -489,7 +603,7 @@
               <div class="dp-bar" style="width:180px;">
                 <div class="dp-fill" style="width:${pct}%"></div>
               </div>
-              <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">${t("progressLabel")} ${badge.current} / ${badge.target} (%${pct})</span>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">${t("progressLabel")} ${badge.current} / ${badge.target} (${window.AppI18n.pct(pct)})</span>
             </div>
           </div>
           ${!badge.unlocked ? `
@@ -503,45 +617,58 @@
     },
 
     toggleVisited: function (placeId) {
+      const t = (k, v) => window.AppI18n.t(k, v);
       const nowVisited = window.AppStore.toggleVisited(placeId);
       const place = window.ISTANBUL_PLACES.find((p) => p.id === placeId);
-      this.syncHeaderUser();
-      this.renderHeroStats();
-      this.renderPlaces();
-      this.renderDistrictProgressSidebar();
-      this.renderRoutes();
-      this.renderJournal();
-      window.IstanbulMap.refresh();
-      if (currentModalPlaceId === placeId) this.openPlaceModal(placeId);
-      showToast(nowVisited ? `🌿 "${place?.name}" gezildi! Haritan yeşilleniyor.` : `"${place?.name}" gezilenlerden çıkarıldı.`);
+      keepFocus(() => {
+        this.syncHeaderUser();
+        this.renderHeroStats();
+        this.renderPlaces();
+        this.renderDistrictProgressSidebar();
+        this.renderRoutes();
+        this.renderJournal();
+        window.IstanbulMap.refresh();
+        if (currentModalPlaceId === placeId) this.openPlaceModal(placeId);
+      });
+      const name = place ? window.AppI18n.tPlace(place).name : "";
+      showToast(t(nowVisited ? "toastVisitedOn" : "toastVisitedOff", { name }));
     },
 
     toggleEvent: function (eventId) {
       const saved = window.AppStore.toggleSavedEvent(eventId);
-      this.renderEvents();
-      this.renderJournal();
-      showToast(saved ? "📅 Etkinlik planına eklendi!" : "Etkinlik planından çıkarıldı.");
+      keepFocus(() => {
+        this.renderEvents();
+        this.renderJournal();
+      });
+      showToast(window.AppI18n.t(saved ? "toastEventOn" : "toastEventOff"));
     },
 
     viewRouteOnMap: function (routeId) {
       const route = window.ISTANBUL_ROUTES.find((r) => r.id === routeId);
       if (!route) return;
       window.AppMain.switchTab("map");
-      window.IstanbulMap.showRoute(route.placeIds, route.title);
-      showToast(`🗺️ "${route.title}" haritada çizildi!`);
+      window.IstanbulMap.showRoute(route);
+      showToast(window.AppI18n.t("toastRouteShown", { name: window.AppI18n.tRoute(route).title }));
     },
 
     getGuideNarrative: function (p) {
       return window.AppI18n.tGuideNote(p);
     },
 
-    openPlaceModal: function (placeId) {
+    openPlaceModal: function (placeId, clearDraft = false) {
       const t = (k, v) => window.AppI18n.t(k, v);
       const rawP = window.ISTANBUL_PLACES.find((x) => x.id === placeId);
       if (!rawP) return;
       const p = window.AppI18n.tPlace(rawP);
+
+      // Aynı mekan yeniden çiziliyorsa yazılmakta olan not, puan ve kaydırma konumu korunur
+      const sameModal = currentModalPlaceId === placeId;
+      const draft = sameModal && !clearDraft
+        ? { review: document.getElementById("reviewTextInput").value, caption: document.getElementById("photoCaptionInput").value }
+        : { review: "", caption: "" };
+      const scrollTop = sameModal ? document.getElementById("placeModalContent").scrollTop : 0;
+      if (!sameModal || clearDraft) selectedRating = 5;
       currentModalPlaceId = placeId;
-      selectedRating = 5;
 
       const isVisited = window.AppStore.isVisited(placeId);
       const reviews = window.AppStore.getReviews(placeId);
@@ -553,18 +680,16 @@
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${queryText}`;
       const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${queryText}`;
 
-      const backdrop = document.getElementById("placeModalBackdrop");
       const content = document.getElementById("placeModalContent");
 
-      const modalHeroImg = p.image
-        ? `<div class="modal-hero-img-wrap">
-            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="if(!this.dataset.fb&&this.src.indexOf('assets/places/')!==-1){this.dataset.fb='1';this.src=this.src.replace('assets/places/','');}else{this.parentElement.style.display='none';}" />
-            <span class="modal-img-credit">📷 ${escapeHtml(p.imageSource || "Wikimedia Commons")}</span>
-          </div>`
-        : "";
+      const guideNote = this.getGuideNarrative(rawP);
+      const modalHeroImg = `<div class="modal-hero-img-wrap">
+            ${placeImageHtml({ ...p, category: rawP.category }, false)}
+            ${p.image ? `<span class="modal-img-credit">📷 ${escapeHtml(p.imageSource || "Wikimedia Commons")}</span>` : ""}
+          </div>`;
 
       content.innerHTML = `
-        <button class="modal-close" onclick="window.AppUI.closePlaceModal()">✕</button>
+        <button type="button" class="modal-close" data-fk="modal-close" aria-label="${t("closeLabel")}" onclick="window.AppUI.closePlaceModal()">✕</button>
         ${modalHeroImg}
         <div class="modal-header">
           <div class="place-badges" style="margin-bottom:0.55rem;">
@@ -572,10 +697,10 @@
             <span class="badge badge-cat">${escapeHtml(window.AppI18n.tCategory(rawP.category))}</span>
             <span class="badge ${p.isFree ? "badge-free" : "badge-paid"}">${escapeHtml(p.priceNote)}</span>
           </div>
-          <h2 style="font-size:1.6rem;">${escapeHtml(p.name)}</h2>
-          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:0.35rem;">${escapeHtml(p.summary)}</p>
+          <h2 id="placeModalTitle" style="font-size:1.6rem;">${escapeHtml(p.name)}</h2>
+          ${guideNote === p.summary ? "" : `<p style="color:var(--text-muted);font-size:0.92rem;margin-top:0.35rem;">${escapeHtml(p.summary)}</p>`}
           <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;">
-            <button class="btn ${isVisited ? "btn-emerald" : "btn-emerald-outline"}" onclick="window.AppUI.toggleVisited('${p.id}')">
+            <button class="btn ${isVisited ? "btn-emerald" : "btn-emerald-outline"}" data-fk="modal-visit" aria-pressed="${isVisited}" onclick="window.AppUI.toggleVisited(${jsArg(p.id)})">
               ${isVisited ? t("visitedModal") : t("markVisitedModal")}
             </button>
             <a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">
@@ -590,7 +715,7 @@
         <div class="modal-body">
           <div class="guide-note-box">
             <h3>${t("guideNoteTitle")}</h3>
-            <p>${escapeHtml(this.getGuideNarrative(rawP))}</p>
+            <p>${escapeHtml(guideNote)}</p>
           </div>
 
           <div class="info-grid">
@@ -605,7 +730,7 @@
             <div class="info-box">
               <strong>${t("ratingTitle")}</strong>
               Google: <strong>${p.googleRating}/5</strong> ${commRating ? `• ${t("visitorScore")} <strong>${commRating}/5</strong>` : ""}<br/>
-              <small style="opacity:0.85;">"${escapeHtml(p.googleReviewSummary)}"</small>
+              ${p.googleReviewSummary ? `<small style="opacity:0.85;">"${escapeHtml(p.googleReviewSummary)}"</small>` : ""}
             </div>
             <div class="info-box">
               <strong>${t("foodTitle")}</strong>
@@ -621,11 +746,11 @@
               ${photos.length ? photos.map((ph) => {
                 const phRating = window.AppStore.getPhotoRating(ph);
                 return `
-                  <div class="photo-item" onclick="window.AppUI.openPhotoModal('${p.id}','${ph.id}')">
-                    <span class="photo-rating-pill">${phRating ? `⭐ ${phRating}/10 (${ph.ratingCount})` : t("scoreGiveBtn")}</span>
-                    <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" />
+                  <div class="photo-item" role="button" tabindex="0" data-fk="photo:${escapeHtml(ph.id)}" onclick="window.AppUI.openPhotoModal(${jsArg(p.id)}, ${jsArg(ph.id)})">
+                    <span class="photo-rating-pill">${phRating ? `⭐ ${phRating}/10 (${Number(ph.ratingCount)})` : t("scoreGiveBtn")}</span>
+                    <img src="${escapeHtml(ph.dataUrl)}" alt="${escapeHtml(ph.caption)}" />
                     <div class="photo-caption">
-                      <strong>${ph.avatar} ${escapeHtml(ph.author)}</strong><br/>
+                      <strong>${escapeHtml(ph.avatar)} ${escapeHtml(ph.author)}</strong><br/>
                       <span>${escapeHtml(ph.caption)}</span>
                     </div>
                   </div>
@@ -635,8 +760,8 @@
 
             <form class="review-form" id="photoUploadForm">
               <strong style="font-size:0.85rem;">${t("addPhotoTitle")}</strong>
-              <input type="file" id="photoFileInput" accept="image/*" required />
-              <input type="text" id="photoCaptionInput" placeholder="${t("photoCaptionPlaceholder")}" />
+              <input type="file" id="photoFileInput" accept="image/*" aria-label="${t("photoFileLabel")}" required />
+              <input type="text" id="photoCaptionInput" value="${escapeHtml(draft.caption)}" aria-label="${t("photoCaptionLabel")}" placeholder="${t("photoCaptionPlaceholder")}" />
               <button type="submit" class="btn btn-gold btn-sm" style="width:fit-content;">${t("sharePhotoBtn")}</button>
             </form>
           </section>
@@ -647,11 +772,11 @@
             <form class="review-form" id="reviewSubmitForm" style="margin-bottom:0.9rem;">
               <div style="display:flex;align-items:center;gap:0.75rem;">
                 <span style="font-size:0.85rem;font-weight:700;">${t("yourScore")}</span>
-                <div class="star-picker" id="starPicker">
-                  ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn active" data-star="${n}">★</button>`).join("")}
+                <div class="star-picker" id="starPicker" role="group" aria-label="${t("yourScore")}">
+                  ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= selectedRating ? "active" : ""}" data-star="${n}" aria-label="${t("starLabel", { n })}" aria-pressed="${n === selectedRating}">★</button>`).join("")}
                 </div>
               </div>
-              <textarea id="reviewTextInput" rows="2" placeholder="${t("reviewPlaceholder")}" required></textarea>
+              <textarea id="reviewTextInput" rows="2" aria-label="${t("reviewTextLabel")}" placeholder="${t("reviewPlaceholder")}" required>${escapeHtml(draft.review)}</textarea>
               <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">${t("sendReviewBtn")}</button>
             </form>
 
@@ -661,19 +786,19 @@
                 return `
                   <div class="review-item">
                     <div class="review-head">
-                      <strong>${r.avatar} ${escapeHtml(r.author)} • <span style="color:var(--gold);">${"★".repeat(r.rating)}</span></strong>
+                      <strong>${escapeHtml(r.avatar)} ${escapeHtml(r.author)} • <span style="color:var(--gold-text);">${starsHtml(r.rating)}</span></strong>
                       <span style="color:var(--text-muted);font-size:0.76rem;">${escapeHtml(r.date)}</span>
                     </div>
                     <p style="font-size:0.87rem;">${escapeHtml(r.text)}</p>
                     <div class="reaction-row">
-                      <button class="reaction-btn ${ur.like ? "active-like" : ""}" onclick="window.AppUI.reactReview('${p.id}','${r.id}','like')">
-                        ${t("likeBtn")} (${r.likes || 0})
+                      <button class="reaction-btn ${ur.like ? "active-like" : ""}" data-fk="react:${escapeHtml(r.id)}:like" aria-pressed="${ur.like}" onclick="window.AppUI.reactReview(${jsArg(p.id)}, ${jsArg(r.id)}, 'like')">
+                        ${t("likeBtn")} (${Number(r.likes) || 0})
                       </button>
-                      <button class="reaction-btn ${ur.dislike ? "active-dislike" : ""}" onclick="window.AppUI.reactReview('${p.id}','${r.id}','dislike')">
-                        ${t("dislikeBtn")} (${r.dislikes || 0})
+                      <button class="reaction-btn ${ur.dislike ? "active-dislike" : ""}" data-fk="react:${escapeHtml(r.id)}:dislike" aria-pressed="${ur.dislike}" onclick="window.AppUI.reactReview(${jsArg(p.id)}, ${jsArg(r.id)}, 'dislike')">
+                        ${t("dislikeBtn")} (${Number(r.dislikes) || 0})
                       </button>
-                      <button class="reaction-btn ${ur.heart ? "active-heart" : ""}" onclick="window.AppUI.reactReview('${p.id}','${r.id}','heart')">
-                        ${t("heartBtn")} (${r.hearts || 0})
+                      <button class="reaction-btn ${ur.heart ? "active-heart" : ""}" data-fk="react:${escapeHtml(r.id)}:heart" aria-pressed="${ur.heart}" onclick="window.AppUI.reactReview(${jsArg(p.id)}, ${jsArg(r.id)}, 'heart')">
+                        ${t("heartBtn")} (${Number(r.hearts) || 0})
                       </button>
                     </div>
                   </div>
@@ -684,7 +809,9 @@
         </div>
       `;
 
-      backdrop.classList.remove("hidden");
+      if (sameModal) content.scrollTop = scrollTop;
+      showModal("placeModalBackdrop", () => this.closePlaceModal());
+      window.AppMain.placeOpened(placeId);
 
       // Yıldız seçimi
       content.querySelectorAll(".star-btn").forEach((btn) => {
@@ -692,6 +819,7 @@
           selectedRating = Number(btn.dataset.star);
           content.querySelectorAll(".star-btn").forEach((b) => {
             b.classList.toggle("active", Number(b.dataset.star) <= selectedRating);
+            b.setAttribute("aria-pressed", String(Number(b.dataset.star) === selectedRating));
           });
         };
       });
@@ -702,12 +830,12 @@
         try {
           const text = document.getElementById("reviewTextInput").value;
           window.AppStore.addReview(p.id, { rating: selectedRating, text });
-          this.openPlaceModal(p.id);
+          this.openPlaceModal(p.id, true);
           this.renderPlaces();
-          showToast("💬 Yorumun ve oyun paylaşıldı!");
+          showToast(t("toastReviewAdded"));
         } catch (err) {
           showToast("⚠️ " + err.message);
-          this.openAuthModal();
+          if (!window.AppStore.getCurrentUser()) this.openAuthModal();
         }
       };
 
@@ -720,10 +848,10 @@
         try {
           const dataUrl = await resizeImageFile(fileInput.files[0]);
           window.AppStore.addPhoto(p.id, { dataUrl, caption });
-          this.openPlaceModal(p.id);
+          if (currentModalPlaceId === p.id) this.openPlaceModal(p.id);
           this.renderPlaces();
           this.renderHeroStats();
-          showToast("📷 Fotoğrafın başarıyla eklendi!");
+          showToast(t("toastPhotoAdded"));
         } catch (err) {
           showToast("⚠️ " + err.message);
           if (!window.AppStore.getCurrentUser()) this.openAuthModal();
@@ -732,13 +860,15 @@
     },
 
     closePlaceModal: function () {
+      if (!currentModalPlaceId) return;
       currentModalPlaceId = null;
-      document.getElementById("placeModalBackdrop").classList.add("hidden");
+      hideModal("placeModalBackdrop");
+      window.AppMain.placeClosed();
     },
 
     reactReview: function (placeId, reviewId, type) {
       window.AppStore.toggleReaction(placeId, reviewId, type);
-      this.openPlaceModal(placeId);
+      keepFocus(() => this.openPlaceModal(placeId));
     },
 
     openPhotoModal: function (placeId, photoId) {
@@ -751,18 +881,17 @@
 
       const avg = window.AppStore.getPhotoRating(ph);
       const userVote = window.AppStore.getUserPhotoVote(photoId);
-      const backdrop = document.getElementById("photoModalBackdrop");
       const content = document.getElementById("photoModalContent");
 
       content.innerHTML = `
-        <button class="modal-close" onclick="window.AppUI.closePhotoModal()">✕</button>
+        <button type="button" class="modal-close" data-fk="modal-close" aria-label="${t("closeLabel")}" onclick="window.AppUI.closePhotoModal()">✕</button>
         <div style="margin-bottom:0.65rem;">
           <span class="badge badge-district">${escapeHtml(place?.name || "")}</span>
         </div>
-        <img class="photo-modal-img" src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" />
+        <img class="photo-modal-img" src="${escapeHtml(ph.dataUrl)}" alt="${escapeHtml(ph.caption)}" />
         <div class="info-box" style="margin-bottom:0.85rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-            <strong>${ph.avatar} ${escapeHtml(ph.author)}</strong>
+            <strong>${escapeHtml(ph.avatar)} ${escapeHtml(ph.author)}</strong>
             <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(ph.date)}</span>
           </div>
           <p style="font-size:0.92rem;">"${escapeHtml(ph.caption)}"</p>
@@ -777,22 +906,24 @@
           </div>
           <div class="score-10-picker">
             ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `
-              <button type="button" class="score-pill-btn ${n === userVote ? "active" : ""}" onclick="window.AppUI.ratePhoto('${placeId}','${photoId}',${n})" title="${n}/10">${n}</button>
+              <button type="button" class="score-pill-btn ${n === userVote ? "active" : ""}" data-fk="score:${n}" aria-pressed="${n === userVote}" aria-label="${t("scoreLabel", { n })}" onclick="window.AppUI.ratePhoto(${jsArg(placeId)}, ${jsArg(photoId)}, ${n})">${n}</button>
             `).join("")}
           </div>
         </div>
       `;
 
-      backdrop.classList.remove("hidden");
+      showModal("photoModalBackdrop", () => this.closePhotoModal());
     },
 
     ratePhoto: function (placeId, photoId, score) {
       try {
         window.AppStore.ratePhoto(placeId, photoId, score);
-        this.openPhotoModal(placeId, photoId);
-        if (currentModalPlaceId === placeId) this.openPlaceModal(placeId);
-        this.renderAlbum();
-        showToast(`🏆 Fotoğrafa ${score}/10 puan verdin!`);
+        keepFocus(() => {
+          this.openPhotoModal(placeId, photoId);
+          if (currentModalPlaceId === placeId) this.openPlaceModal(placeId);
+          this.renderAlbum();
+        });
+        showToast(window.AppI18n.t("toastPhotoRated", { n: score }));
       } catch (err) {
         showToast("⚠️ " + err.message);
         this.openAuthModal();
@@ -800,23 +931,19 @@
     },
 
     closePhotoModal: function () {
-      document.getElementById("photoModalBackdrop").classList.add("hidden");
+      hideModal("photoModalBackdrop");
     },
 
     openAuthModal: function () {
       const t = (k, v) => window.AppI18n.t(k, v);
-      const backdrop = document.getElementById("authModalBackdrop");
       const content = document.getElementById("authModalContent");
       const current = window.AppStore.getCurrentUser();
       const users = window.AppStore.getAllUsers();
       const avatars = ["🧭", "📸", "⛴️", "🕌", "🎨", "🍽️", "🌿", "📚"];
 
       content.innerHTML = `
-        <button class="modal-close" onclick="window.AppUI.closeAuthModal()">✕</button>
-        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
-          <h2>${t("authTitle")}</h2>
-          <span class="pro-badge">${t("authLigBadge")}</span>
-        </div>
+        <button type="button" class="modal-close" data-fk="modal-close" aria-label="${t("closeLabel")}" onclick="window.AppUI.closeAuthModal()">✕</button>
+        <h2 id="authModalTitle" style="margin-bottom:0.35rem;">${t("authTitle")}</h2>
         <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.9rem;">
           ${t("authDesc")}
         </p>
@@ -824,92 +951,53 @@
         ${current ? `
           <div class="info-box" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;">
             <div>
-              <strong>${t("activeAccount")} ${current.membershipTier === "pro" ? '<span class="pro-badge">PRO</span>' : ""}</strong>
-              ${current.avatar} ${escapeHtml(current.name)} ${current.email ? `• <small>${escapeHtml(current.email)}</small>` : ""}
+              <strong>${t("activeAccount")}</strong>
+              ${escapeHtml(current.avatar)} ${escapeHtml(current.name)}
             </div>
-            <button class="btn btn-ghost btn-sm" id="logoutBtn">${t("logoutBtn")}</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">${t("logoutBtn")}</button>
           </div>
         ` : ""}
 
-        <div style="margin-bottom:0.9rem;">
-          <strong style="font-size:0.8rem;display:block;margin-bottom:0.45rem;">${t("quickSwitchLabel")}</strong>
-          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-            ${users.map((u) => `
-              <button class="chip ${current?.id === u.id ? "active" : ""}" onclick="window.AppUI.switchUser('${u.id}')">
-                ${u.avatar} ${escapeHtml(u.name)} ${u.membershipTier === "pro" ? "★" : ""}
-              </button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="auth-tabs">
-          <button type="button" class="chip active" id="authTabRegBtn">${t("tabCreatePro")}</button>
-          <button type="button" class="chip" id="authTabLoginBtn">${t("tabLogin")}</button>
-        </div>
-
-        <form class="auth-form" id="registerForm">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.55rem;">
-            <input type="text" id="regFullName" placeholder="${t("regFullName")}" required />
-            <input type="text" id="regName" placeholder="${t("regName")}" required />
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.55rem;">
-            <input type="email" id="regEmail" placeholder="${t("regEmail")}" required />
-            <input type="text" id="regPhone" placeholder="${t("regPhone")}" />
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.55rem;">
-            <input type="password" id="regPassword" placeholder="${t("regPassword")}" />
-            <select id="regTier" style="padding:0.55rem 0.75rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
-              <option value="pro">${t("tierPro")}</option>
-              <option value="standard">${t("tierStandard")}</option>
-            </select>
-          </div>
-          <input type="text" id="regBio" placeholder="${t("regBio")}" />
-          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.8rem;color:var(--text-muted);cursor:pointer;">
-            <input type="checkbox" id="regPrizeOptIn" checked />
-            ${t("regOptIn")}
-          </label>
-          <div>
-            <span style="font-size:0.78rem;color:var(--text-muted);">${t("pickAvatar")}</span>
-            <div style="display:flex;gap:0.35rem;margin-top:0.3rem;" id="avatarPicker">
-              ${avatars.map((av, idx) => `<button type="button" class="chip ${idx === 0 ? "active" : ""}" data-av="${av}">${av}</button>`).join("")}
+        ${users.length ? `
+          <div style="margin-bottom:0.9rem;">
+            <strong style="font-size:0.8rem;display:block;margin-bottom:0.45rem;">${t("quickSwitchLabel")}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              ${users.map((u) => `
+                <button type="button" class="chip ${current?.id === u.id ? "active" : ""}" aria-pressed="${current?.id === u.id}" onclick="window.AppUI.switchUser(${jsArg(u.id)})">
+                  ${escapeHtml(u.avatar)} ${escapeHtml(u.name)}
+                </button>
+              `).join("")}
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">${t("startProBtn")}</button>
-        </form>
+        ` : ""}
 
-        <form class="auth-form hidden" id="loginForm">
-          <input type="text" id="loginIdentifier" placeholder="${t("loginId")}" required />
-          <input type="password" id="loginPassword" placeholder="${t("loginPass")}" />
-          <button type="submit" class="btn btn-primary">${t("loginBtn")}</button>
+        <form class="auth-form" id="registerForm">
+          <h3 style="font-size:1rem;">${t("newProfileTitle")}</h3>
+          <label class="field-label">${t("regName")}
+            <input type="text" id="regName" maxlength="40" autocomplete="nickname" required />
+          </label>
+          <label class="field-label">${t("regBio")}
+            <input type="text" id="regBio" maxlength="160" />
+          </label>
+          <div role="group" aria-labelledby="avatarPickerLabel">
+            <span class="field-label" id="avatarPickerLabel">${t("pickAvatar")}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.3rem;" id="avatarPicker">
+              ${avatars.map((av, idx) => `<button type="button" class="chip ${idx === 0 ? "active" : ""}" aria-pressed="${idx === 0}" data-av="${av}">${av}</button>`).join("")}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">${t("createProfileBtn")}</button>
+          ${current ? "" : `<small style="color:var(--text-muted);">${t("guestTransferNote")}</small>`}
         </form>
       `;
 
-      backdrop.classList.remove("hidden");
-
-      const regTabBtn = document.getElementById("authTabRegBtn");
-      const loginTabBtn = document.getElementById("authTabLoginBtn");
-      const regForm = document.getElementById("registerForm");
-      const loginForm = document.getElementById("loginForm");
-
-      regTabBtn.onclick = () => {
-        regTabBtn.classList.add("active");
-        loginTabBtn.classList.remove("active");
-        regForm.classList.remove("hidden");
-        loginForm.classList.add("hidden");
-      };
-      loginTabBtn.onclick = () => {
-        loginTabBtn.classList.add("active");
-        regTabBtn.classList.remove("active");
-        loginForm.classList.remove("hidden");
-        regForm.classList.add("hidden");
-      };
+      showModal("authModalBackdrop", () => this.closeAuthModal());
 
       let chosenAvatar = avatars[0];
-      content.querySelectorAll("#avatarPicker .chip").forEach((btn) => {
+      const avatarBtns = content.querySelectorAll("#avatarPicker .chip");
+      avatarBtns.forEach((btn) => {
         btn.onclick = () => {
           chosenAvatar = btn.dataset.av;
-          content.querySelectorAll("#avatarPicker .chip").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
+          avatarBtns.forEach((b) => setPressed(b, b === btn));
         };
       });
 
@@ -919,42 +1007,21 @@
           window.AppStore.logout();
           this.refreshAll();
           this.closeAuthModal();
-          showToast("Hesaptan çıkış yapıldı.");
+          showToast(t("toastGuest"));
         };
       }
 
-      regForm.onsubmit = (e) => {
+      document.getElementById("registerForm").onsubmit = (e) => {
         e.preventDefault();
         try {
-          const user = window.AppStore.registerUser({
-            fullName: document.getElementById("regFullName").value,
+          const user = window.AppStore.createProfile({
             name: document.getElementById("regName").value,
-            email: document.getElementById("regEmail").value,
-            phone: document.getElementById("regPhone").value,
-            password: document.getElementById("regPassword").value,
-            membershipTier: document.getElementById("regTier").value,
-            prizeOptIn: document.getElementById("regPrizeOptIn").checked,
             bio: document.getElementById("regBio").value,
             avatar: chosenAvatar
           });
           this.refreshAll();
           this.closeAuthModal();
-          showToast(`🏆 Hoş geldin ${user.name}! Profesyonel Kaşif hesabın hazır.`);
-        } catch (err) {
-          showToast("⚠️ " + err.message);
-        }
-      };
-
-      loginForm.onsubmit = (e) => {
-        e.preventDefault();
-        try {
-          const user = window.AppStore.loginUser(
-            document.getElementById("loginIdentifier").value,
-            document.getElementById("loginPassword").value
-          );
-          this.refreshAll();
-          this.closeAuthModal();
-          showToast(`👋 Tekrar hoş geldin ${user.name}!`);
+          showToast(t("toastWelcome", { name: user.name }));
         } catch (err) {
           showToast("⚠️ " + err.message);
         }
@@ -965,16 +1032,16 @@
       window.AppStore.switchUser(uid);
       this.refreshAll();
       this.closeAuthModal();
-      showToast("Kaşif hesabı değiştirildi.");
+      showToast(window.AppI18n.t("toastProfileSwitched"));
     },
 
     closeAuthModal: function () {
-      document.getElementById("authModalBackdrop").classList.add("hidden");
+      hideModal("authModalBackdrop");
     },
 
     setAlbumFilter: function (mode) {
       filterState.albumFilter = mode;
-      this.renderAlbum();
+      keepFocus(() => this.renderAlbum());
     },
 
     deleteAlbumPhoto: function (placeId, photoId) {
@@ -982,7 +1049,7 @@
       this.renderAlbum();
       this.renderPlaces();
       this.renderHeroStats();
-      showToast("🗑️ Fotoğraf albümden kaldırıldı.");
+      showToast(window.AppI18n.t("toastPhotoDeleted"));
     },
 
     renderAlbum: function () {
@@ -999,10 +1066,10 @@
       const placeOptions = [...window.ISTANBUL_PLACES]
         .map((p) => window.AppI18n.tPlace(p))
         .sort((a, b) => a.name.localeCompare(b.name, window.AppI18n.getLang()))
-        .map((p) => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.district)})</option>`)
+        .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.district)})</option>`)
         .join("");
 
-      const leaders = window.AppStore.getPhotoLeaderboard(3);
+      const leaders = window.AppStore.getPhotoLeaderboard(3).filter((ph) => ph.ratingCount);
       const medals = ["🥇 1.", "🥈 2.", "🥉 3."];
 
       el.innerHTML = `
@@ -1022,23 +1089,19 @@
         ${leaders.length ? `
           <div class="leaderboard-banner">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-              <div>
-                <strong>${t("albumLeadersTitle")}</strong>
-                <div style="font-size:0.8rem;color:var(--text-muted);">${t("albumLeadersDesc")}</div>
-              </div>
-              <button type="button" class="btn btn-gold btn-sm" onclick="window.AppUI.openAuthModal()">${t("becomeProBtn")}</button>
+              <strong>${t("albumLeadersTitle")}</strong>
             </div>
             <div class="leaderboard-grid">
               ${leaders.map((ph, idx) => {
                 const rawPl = window.ISTANBUL_PLACES.find((x) => x.id === ph.placeId);
                 const place = rawPl ? window.AppI18n.tPlace(rawPl) : null;
                 return `
-                  <div class="leaderboard-card" onclick="window.AppUI.openPhotoModal('${ph.placeId}','${ph.id}')">
-                    <img class="leaderboard-thumb" src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" />
+                  <div class="leaderboard-card" role="button" tabindex="0" data-fk="leader:${escapeHtml(ph.id)}" onclick="window.AppUI.openPhotoModal(${jsArg(ph.placeId)}, ${jsArg(ph.id)})">
+                    <img class="leaderboard-thumb" src="${escapeHtml(ph.dataUrl)}" alt="${escapeHtml(ph.caption)}" />
                     <div style="min-width:0;">
                       <div style="font-size:0.76rem;font-weight:800;color:var(--bosphorus);">${medals[idx] || ""} ⭐ ${ph.avgScore ? ph.avgScore.toFixed(1) : "0.0"} / 10</div>
                       <div style="font-weight:700;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(place?.name || "")}</div>
-                      <div style="font-size:0.75rem;color:var(--text-muted);">${ph.avatar} ${escapeHtml(ph.author)} (${ph.ratingCount || 0})</div>
+                      <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(ph.avatar)} ${escapeHtml(ph.author)} (${Number(ph.ratingCount) || 0})</div>
                     </div>
                   </div>
                 `;
@@ -1050,23 +1113,23 @@
         <form class="review-form" id="albumUploadForm" style="margin-bottom:1.25rem;background:var(--surface);padding:1rem;border-radius:16px;border:1px solid var(--border);">
           <strong style="font-size:0.92rem;">${t("albumAddTitle")}</strong>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;">
-            <select id="albumPlaceSelect" required style="padding:0.55rem 0.75rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
+            <select id="albumPlaceSelect" aria-label="${t("albumPlaceLabel")}" required style="padding:0.55rem 0.75rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
               ${placeOptions}
             </select>
-            <input type="file" id="albumFileInput" accept="image/*" required />
+            <input type="file" id="albumFileInput" aria-label="${t("photoFileLabel")}" accept="image/*" required />
           </div>
           <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
-            <input type="text" id="albumCaptionInput" placeholder="${t("albumCaptionPlaceholder")}" style="flex:1;min-width:220px;" />
+            <input type="text" id="albumCaptionInput" aria-label="${t("photoCaptionLabel")}" placeholder="${t("albumCaptionPlaceholder")}" style="flex:1;min-width:220px;" />
             <button type="submit" class="btn btn-gold btn-sm">${t("albumAddBtn")}</button>
           </div>
         </form>
 
         <div class="events-toolbar" style="margin-bottom:1rem;">
           <div class="chip-scroll">
-            <button class="chip ${filterState.albumFilter === "mine" ? "active" : ""}" onclick="window.AppUI.setAlbumFilter('mine')">
+            <button class="chip ${filterState.albumFilter === "mine" ? "active" : ""}" data-fk="album:mine" aria-pressed="${filterState.albumFilter === "mine"}" onclick="window.AppUI.setAlbumFilter('mine')">
               ${t("myPhotosTab")} (${myPhotos.length})
             </button>
-            <button class="chip ${filterState.albumFilter === "all" ? "active" : ""}" onclick="window.AppUI.setAlbumFilter('all')">
+            <button class="chip ${filterState.albumFilter === "all" ? "active" : ""}" data-fk="album:all" aria-pressed="${filterState.albumFilter === "all"}" onclick="window.AppUI.setAlbumFilter('all')">
               ${t("allPhotosTab")} (${allPhotos.length})
             </button>
           </div>
@@ -1080,20 +1143,20 @@
             const canDelete = user && (ph.userId === user.id || ph.author === user.name);
             return `
               <article class="album-card">
-                <div class="album-img-wrap" onclick="window.AppUI.openPhotoModal('${ph.placeId}','${ph.id}')">
-                  <span class="photo-rating-pill">${phRating ? `⭐ ${phRating}/10 (${ph.ratingCount})` : t("scoreGiveBtn")}</span>
-                  <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" />
+                <div class="album-img-wrap" role="button" tabindex="0" data-fk="album-photo:${escapeHtml(ph.id)}" onclick="window.AppUI.openPhotoModal(${jsArg(ph.placeId)}, ${jsArg(ph.id)})">
+                  <span class="photo-rating-pill">${phRating ? `⭐ ${phRating}/10 (${Number(ph.ratingCount)})` : t("scoreGiveBtn")}</span>
+                  <img src="${escapeHtml(ph.dataUrl)}" alt="${escapeHtml(ph.caption)}" />
                 </div>
                 <div class="album-card-body">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
                     <span class="badge badge-district">${escapeHtml(place?.district || "İstanbul")}</span>
                     <span style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(ph.date)}</span>
                   </div>
-                  <h4 style="margin:0.35rem 0 0.2rem;cursor:pointer;" onclick="window.AppUI.openPlaceModal('${ph.placeId}')">${escapeHtml(place?.name || ph.placeId)}</h4>
+                  <h4 style="margin:0.35rem 0 0.2rem;"><button type="button" class="link-btn" data-fk="album-place:${escapeHtml(ph.id)}" onclick="window.AppUI.openPlaceModal(${jsArg(ph.placeId)})">${escapeHtml(place?.name || ph.placeId)}</button></h4>
                   <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.5rem;">${escapeHtml(ph.caption)}</p>
                   <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;">
-                    <span>${ph.avatar} ${escapeHtml(ph.author)}</span>
-                    ${canDelete ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.74rem;" onclick="window.AppUI.deleteAlbumPhoto('${ph.placeId}','${ph.id}')">${t("deleteBtn")}</button>` : ""}
+                    <span>${escapeHtml(ph.avatar)} ${escapeHtml(ph.author)}</span>
+                    ${canDelete ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.74rem;" aria-label="${t("deleteBtn")}: ${escapeHtml(ph.caption)}" onclick="window.AppUI.deleteAlbumPhoto(${jsArg(ph.placeId)}, ${jsArg(ph.id)})">${t("deleteBtn")}</button>` : ""}
                   </div>
                 </div>
               </article>
@@ -1121,7 +1184,7 @@
             this.renderAlbum();
             this.renderPlaces();
             this.renderHeroStats();
-            showToast("📸 Fotoğraf albümüne eklendi!");
+            showToast(t("toastPhotoAdded"));
           } catch (err) {
             showToast("⚠️ " + err.message);
             if (!window.AppStore.getCurrentUser()) this.openAuthModal();

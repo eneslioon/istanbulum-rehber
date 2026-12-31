@@ -18,10 +18,10 @@
       mNavAlbum: "Albüm",
       mNavJournal: "Günlük",
       visitedProgress: "{visited}/{total} Gezildi",
-      signIn: "Giriş Yap",
+      signIn: "Profil",
       heroBadge: "✨ 39 Resmi İlçe • Tüm İstanbul Rehberi",
       heroTitle: "İstanbul'u Bir Turist Gibi Değil, Bir Kaşif Gibi Yaşa",
-      heroDesc: "Tarihi yapılar, gizli kütüphaneler, meşhur sokaklar, yerel lezzetler ve ulaşım tüyoları tek yerde. Gittiğin yerleri <strong>\"Gezdim\"</strong> olarak işaretle, haritanı yeşillendir, fotoğraf ve yorumlarınla deneyimlerini paylaş!",
+      heroDesc: "Tarihi yapılar, gizli kütüphaneler, meşhur sokaklar, yerel lezzetler ve ulaşım tüyoları tek yerde. Gittiğin yerleri <strong>\"Gezdim\"</strong> olarak işaretle, haritanı yeşillendir, fotoğraf ve notlarınla deneyimlerini kaydet!",
       dailyPickTitle: "Bugünün Önerisi",
       dailyPickBtn: "Mekanı İncele →",
       searchPlaceholder: "Mekan, sokak, yemek, metro durağı veya ilçe ara... (örn: Balat, boza, ücretsiz)",
@@ -33,7 +33,7 @@
       sortLabel: "Sırala:",
       sortFeatured: "Öne Çıkanlar",
       sortRating: "Google Puanı (Yüksek → Düşük)",
-      sortVisitor: "Ziyaretçi Oyu",
+      sortVisitor: "Kendi Puanım",
       sortUnvisited: "Önce Gezmediklerim",
       mapSidebarTitle: "🗺️ İstanbul Haritası",
       mapTabPlaces: "📍 Mekanlar",
@@ -67,12 +67,12 @@
       statPlaces: "Seçkin Mekan",
       statDistricts: "Resmi İlçe",
       statProgress: "Senin İlerlemen",
-      statPhotos: "Paylaşılan Fotoğraf",
+      statPhotos: "Eklediğin Fotoğraf",
       allDistrictsChip: "Tümü ({count} İlçe)",
       allChip: "Tümü",
       placesListed: "{count} mekan listeleniyor",
       noPlaceFoundTitle: "Aradığın kriterlere uygun mekan bulunamadı",
-      noPlaceFoundDesc: "Filtreleri temizleyerek İstanbul'un 266 seçkin noktasını yeniden keşfedebilirsin.",
+      noPlaceFoundDesc: "Filtreleri temizleyerek İstanbul'un {count} seçkin noktasını yeniden keşfedebilirsin.",
       freeLabel: "Ücretsiz",
       muzekartLabel: "Müzekart",
       paidLabel: "Ücretli",
@@ -90,19 +90,19 @@
       transportTitle: "🚇 Ulaşım Bilgisi",
       hoursTitle: "⏰ Saat & En İyi Zaman",
       bestTimePrefix: "Öneri:",
-      ratingTitle: "⭐ Google & Ziyaretçi Puanı",
-      visitorScore: "Ziyaretçi:",
+      ratingTitle: "⭐ Puan",
+      visitorScore: "Senin puanın:",
       foodTitle: "🍽️ Yakınında Ne Yenir?",
-      photosTitle: "📷 Mekan Fotoğrafları",
-      photosHint: "Fotoğraflara tıklayarak tam boy inceleyebilir, yazılan notları okuyabilir ve 10 üzerinden puan verebilirsin.",
-      noPhotosYet: "Henüz fotoğraf eklenmemiş. İlk kareyi sen paylaş!",
+      photosTitle: "📷 Fotoğrafların",
+      photosHint: "Fotoğraflar yalnızca bu cihazda saklanır. Tam boy görmek ve 10 üzerinden puanlamak için üzerine tıkla.",
+      noPhotosYet: "Henüz fotoğraf eklemedin.",
       addPhotoTitle: "📸 Bu mekana fotoğraf ekle",
       photoCaptionPlaceholder: "Fotoğrafla ilgili yorumun / kısa açıklaman...",
-      sharePhotoBtn: "Fotoğrafı Paylaş",
-      reviewsTitle: "💬 Kaşif Yorumları & Oy Verme",
+      sharePhotoBtn: "Fotoğrafı Ekle",
+      reviewsTitle: "💬 Notların & Puanın",
       yourScore: "Puanın:",
-      reviewPlaceholder: "Deneyimini, ulaşım tüyonu veya önerini paylaş...",
-      sendReviewBtn: "Yorumu Gönder",
+      reviewPlaceholder: "Deneyimini, ulaşım tüyonu veya önerini not et...",
+      sendReviewBtn: "Notu Kaydet",
       likeBtn: "👍 Beğen",
       dislikeBtn: "👎 Beğenme",
       heartBtn: "❤️ Kalp",
@@ -112,27 +112,25 @@
       visitedModal: "✓ Gezdim (Haritada Yeşil)",
       ratePhoto10Title: "🏆 Bu fotoğrafa 10 üzerinden puan ver:",
       ratePhotoAvg: "Ortalama: <strong>{avg} / 10</strong> ({count} oy)",
-      ratePhotoNone: "Henüz puan verilmemiş — ilk oyu sen ver!",
+      ratePhotoNone: "Henüz puan verilmemiş.",
       scoreGiveBtn: "⭐ Puan Ver (1-10)",
       albumTitleSuffix: "Fotoğraf Albümüm",
-      albumDesc: "İstanbul gezilerinde çektiğin kareleri albümünde topla, 10 üzerinden puanla ve dönemsel ödül yarışmasına katıl!",
+      albumDesc: "İstanbul gezilerinde çektiğin kareleri albümünde topla ve 10 üzerinden puanla. Fotoğraflar yalnızca bu cihazda saklanır.",
       albumCountUnit: "Kare",
-      albumTotalPhotos: "Toplam {count} paylaşılan fotoğraf",
-      albumLeadersTitle: "🏆 Dönemin En Çok Puan Alan Fotoğrafları (Ödül Adayları)",
-      albumLeadersDesc: "10 üzerinden en yüksek ortalama puana sahip karelerin sahiplerine dönemsel sürpriz ödüller verilir!",
-      becomeProBtn: "Pro Üye Ol →",
+      albumTotalPhotos: "Bu cihazda toplam {count} fotoğraf",
+      albumLeadersTitle: "🏆 En Yüksek Puanlı Karelerin",
       albumAddTitle: "✨ Albümüne Yeni Fotoğraf Ekle",
       albumCaptionPlaceholder: "Bu kare nereden, neler hissettirdi? (kısa not)",
       albumAddBtn: "Albüme Ekle",
       myPhotosTab: "👤 Benim Fotoğraflarım",
-      allPhotosTab: "🖼️ Tüm Paylaşılanlar",
+      allPhotosTab: "🖼️ Bu Cihazdaki Tümü",
       deleteBtn: "Sil",
       albumEmptyMine: "Albümünde henüz fotoğraf yok",
-      albumEmptyAll: "Henüz paylaşılan fotoğraf yok",
+      albumEmptyAll: "Henüz fotoğraf yok",
       albumEmptyDesc: "Yukarıdaki formdan veya mekan kartlarının içinden ilk İstanbul fotoğrafını albümüne ekleyebilirsin!",
       journalTitleSuffix: "Keşif Günlüğü",
       journalGuestTitle: "Misafir Keşif Günlüğü",
-      journalGuestBio: "Fotoğraf ve yorumların kalıcı olması için giriş yap veya yeni kaşif hesabı oluştur.",
+      journalGuestBio: "Misafir olarak geziyorsun. Fotoğraf ve not eklemek için bu cihazda bir profil oluştur.",
       completedLabel: "%{pct} Tamamlandı",
       visitedOfTotal: "{visited} / {total} mekan gezildi",
       badgesTitle: "🏆 Keşif Rozetlerin",
@@ -148,34 +146,87 @@
       noVisitedPlaces: "Henüz \"Gezdim\" olarak işaretlediğin bir mekan yok. Keşfet sekmesinden ilk durağını seç!",
       savedEventsTitle: "🎭 Planına Eklediğin Etkinlikler",
       noSavedEvents: "Etkinlikler sekmesinden ilgini çeken konser veya sergileri planına ekleyebilirsin.",
-      authTitle: "Profesyonel Kaşif Üyeliği",
-      authLigBadge: "🏆 Ödüllü Lig",
-      authDesc: "Dönemsel olarak <strong>en yüksek puanlı fotoğraf ve sahibine verilecek ödüller & sürprizler</strong> için profesyonel hesabını oluştur veya giriş yap.",
-      activeAccount: "Aktif Hesap",
-      logoutBtn: "Çıkış Yap",
-      quickSwitchLabel: "Kayıtlı Hesaplarla Hızlı Geçiş:",
-      tabCreatePro: "✨ Pro Üyelik Oluştur",
-      tabLogin: "🔑 Giriş Yap",
-      regFullName: "Adın Soyadın *",
-      regName: "Kaşif Kullanıcı Adı *",
-      regEmail: "E-posta Adresi (Ödül bildirimi için) *",
-      regPhone: "Telefon veya @Instagram (isteğe bağlı)",
-      regPassword: "Şifre belirle (isteğe bağlı)",
-      tierPro: "🏆 Pro Kaşif (Ödül & Yarışma Katılımlı)",
-      tierStandard: "🧭 Standart Kaşif",
-      regBio: "Kısa tanıtım (örn: Mimari & sokak fotoğrafçısı)",
-      regOptIn: "En yüksek puan alan fotoğraf ödülleri ve sürpriz duyuruları için iletişim izni veriyorum.",
+      authTitle: "Kaşif Profilin",
+      authDesc: "Profilin, gezdiğin yerler, notların ve fotoğrafların <strong>yalnızca bu cihazdaki tarayıcıda</strong> saklanır; hiçbir yere gönderilmez. Tarayıcı verilerini silersen onlar da silinir.",
+      activeAccount: "Aktif Profil",
+      logoutBtn: "Misafir Olarak Devam Et",
+      quickSwitchLabel: "Bu cihazdaki profiller:",
+      regName: "Kaşif adın",
+      regBio: "Kısa tanıtım (isteğe bağlı)",
       pickAvatar: "Avatar Seç:",
-      startProBtn: "Profesyonel Üyeliği Başlat",
-      loginId: "Kullanıcı Adı veya E-posta",
-      loginPass: "Şifren (varsa)",
-      loginBtn: "Giriş Yap",
+      createProfileBtn: "Profili Oluştur",
       mapStatusVisited: "✓ Gezildi",
       mapStatusUnvisited: "○ Keşfedilmedi",
       mapDetailPhotoBtn: "Detay & Fotoğraf",
       mapNoPlaces: "Bu filtreye uygun mekan bulunamadı.",
       mapSideAsia: "Anadolu",
-      mapSideEurope: "Avrupa"
+      mapSideEurope: "Avrupa",
+      newProfileTitle: "Yeni profil oluştur",
+      guestTransferNote: "Misafirken işaretlediklerin yeni profiline taşınır.",
+      defaultBio: "İstanbul'u adım adım keşfediyor.",
+      defaultCaption: "Kaşif karesi",
+      pctFormat: "%{n}",
+      skipLink: "İçeriğe geç",
+      navLabel: "Ana menü",
+      mNavLabel: "Mobil menü",
+      brandHomeLabel: "İstanbul'um ana sayfa",
+      progressTitle: "Toplam İstanbul keşif ilerlemen",
+      kitBtnLabel: "İstanbul Pratik Ulaşım & Şehir Kiti",
+      themeBtnLabel: "Boğaz Gecesi / Gündüz Modu",
+      searchLabel: "Mekan ara",
+      clearSearch: "Aramayı temizle",
+      mapSearchLabel: "Haritada ara",
+      mapDistrictLabel: "İlçeye göre filtrele",
+      mapCategoryLabel: "Kategoriye göre filtrele",
+      mapDistrictSearchLabel: "İlçe ara",
+      mapLayersLabel: "Harita görünümü",
+      locateMeTitle: "Konumumu haritada göster",
+      toggleRegionsTitle: "İlçe yeşillenme alanlarını göster/gizle",
+      resetMapTitle: "Tüm İstanbul'u göster",
+      closeLabel: "Kapat",
+      googleRatingLabel: "Google puanı",
+      photoFileLabel: "Fotoğraf dosyası",
+      photoCaptionLabel: "Fotoğraf açıklaması",
+      reviewTextLabel: "Notun",
+      albumPlaceLabel: "Mekan",
+      starLabel: "5 üzerinden {n}",
+      scoreLabel: "10 üzerinden {n}",
+      photoDialogLabel: "Fotoğraf",
+      toastThemeDark: "🌙 Boğaz Gecesi modu açıldı",
+      toastThemeLight: "☀️ Boğaz Gündüzü modu açıldı",
+      toastLang: "🌐 Türkçe diline geçildi",
+      toastVisitedOn: "🌿 \"{name}\" gezildi! Haritan yeşilleniyor.",
+      toastVisitedOff: "\"{name}\" gezilenlerden çıkarıldı.",
+      toastEventOn: "📅 Etkinlik planına eklendi!",
+      toastEventOff: "Etkinlik planından çıkarıldı.",
+      toastRouteShown: "🗺️ \"{name}\" haritada çizildi!",
+      toastReviewAdded: "💬 Notun ve puanın kaydedildi!",
+      toastPhotoAdded: "📸 Fotoğraf albümüne eklendi!",
+      toastPhotoRated: "🏆 Fotoğrafa {n}/10 puan verdin!",
+      toastPhotoDeleted: "🗑️ Fotoğraf albümden kaldırıldı.",
+      toastWelcome: "👋 Hoş geldin {name}! Profilin bu cihazda hazır.",
+      toastGuest: "Misafir olarak devam ediyorsun.",
+      toastProfileSwitched: "Profil değiştirildi.",
+      toastRegionsOn: "🌿 Yeşillenen bölgeler açıldı",
+      toastRegionsOff: "🗺️ Saf harita görünümüne geçildi",
+      toastLocating: "📍 Konumun aranıyor...",
+      errNoGeolocation: "Tarayıcın konum servisini desteklemiyor.",
+      errLocation: "Konum izni verilmedi veya konum alınamadı.",
+      errNameRequired: "Lütfen bir kaşif adı gir.",
+      errProfileForReview: "Not eklemek için önce bir profil oluştur.",
+      errProfileForPhoto: "Fotoğraf eklemek için önce bir profil oluştur.",
+      errProfileForRating: "Puan vermek için önce bir profil oluştur.",
+      errReviewEmpty: "Lütfen düşünceni yaz.",
+      errPhotoNotSaved: "Fotoğraf kaydedilemedi: bu tarayıcıdaki depolama alanı dolu. Albümünden birkaç fotoğraf silip tekrar dene.",
+      errReviewNotSaved: "Notun kaydedilemedi: bu tarayıcıdaki depolama alanı dolu. Albümünden birkaç fotoğraf silip tekrar dene.",
+      errStorageFull: "⚠️ Değişiklik kaydedilemedi: tarayıcının depolama alanı dolu veya kapalı. Sayfayı kapatınca kaybolabilir.",
+      errFileRead: "Dosya okunamadı.",
+      errImageInvalid: "Geçersiz görsel dosyası.",
+      mapUnavailable: "Harita yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.",
+      mapYouAreHere: "📍 Şu an buradasın",
+      mapSortedByDistance: "Mekanlar mesafeye göre sıralandı.",
+      mapDiscovery: "Keşif:",
+      mapRouteBanner: "🗺️ {name} ({count} durak)"
     },
     en: {
       pageTitle: "İstanbul'um — Your Pocket City & Discovery Guide",
@@ -193,10 +244,10 @@
       mNavAlbum: "Album",
       mNavJournal: "Journal",
       visitedProgress: "{visited}/{total} Visited",
-      signIn: "Sign In",
+      signIn: "Profile",
       heroBadge: "✨ 39 Official Districts • Complete Istanbul Guide",
       heroTitle: "Experience Istanbul Not as a Tourist, but as an Explorer",
-      heroDesc: "Historic landmarks, hidden libraries, iconic streets, local flavors, and transit tips in one place. Mark places as <strong>\"Visited\"</strong> to turn your map green, share photos, and rate your discoveries!",
+      heroDesc: "Historic landmarks, hidden libraries, iconic streets, local flavors, and transit tips in one place. Mark places as <strong>\"Visited\"</strong> to turn your map green, and keep your photos and notes together!",
       dailyPickTitle: "Today's Pick",
       dailyPickBtn: "Explore Place →",
       searchPlaceholder: "Search place, street, food, metro stop or district... (e.g. Balat, ferry, free)",
@@ -208,7 +259,7 @@
       sortLabel: "Sort by:",
       sortFeatured: "Featured",
       sortRating: "Google Rating (High → Low)",
-      sortVisitor: "Visitor Rating",
+      sortVisitor: "My Rating",
       sortUnvisited: "Unvisited First",
       mapSidebarTitle: "🗺️ Istanbul Map",
       mapTabPlaces: "📍 Places",
@@ -242,12 +293,12 @@
       statPlaces: "Curated Places",
       statDistricts: "Official Districts",
       statProgress: "Your Progress",
-      statPhotos: "Shared Photos",
+      statPhotos: "Your Photos",
       allDistrictsChip: "All ({count} Districts)",
       allChip: "All",
       placesListed: "{count} places listed",
       noPlaceFoundTitle: "No places match your filters",
-      noPlaceFoundDesc: "Clear your filters to rediscover all 266 curated spots across Istanbul.",
+      noPlaceFoundDesc: "Clear your filters to rediscover all {count} curated spots across Istanbul.",
       freeLabel: "Free",
       muzekartLabel: "MuseumPass",
       paidLabel: "Paid",
@@ -265,19 +316,19 @@
       transportTitle: "🚇 Getting There",
       hoursTitle: "⏰ Hours & Best Time",
       bestTimePrefix: "Tip:",
-      ratingTitle: "⭐ Google & Visitor Rating",
-      visitorScore: "Visitors:",
+      ratingTitle: "⭐ Rating",
+      visitorScore: "Your rating:",
       foodTitle: "🍽️ What to Eat Nearby?",
-      photosTitle: "📷 Place Photos",
-      photosHint: "Click any photo to view full-size, read notes, and rate it out of 10.",
-      noPhotosYet: "No photos yet. Be the first to share a shot!",
+      photosTitle: "📷 Your Photos",
+      photosHint: "Photos are stored only on this device. Click one to view it full-size and rate it out of 10.",
+      noPhotosYet: "No photos added yet.",
       addPhotoTitle: "📸 Add a photo to this place",
       photoCaptionPlaceholder: "Your note or caption about this photo...",
-      sharePhotoBtn: "Share Photo",
-      reviewsTitle: "💬 Explorer Reviews & Ratings",
+      sharePhotoBtn: "Add Photo",
+      reviewsTitle: "💬 Your Notes & Rating",
       yourScore: "Your Rating:",
-      reviewPlaceholder: "Share your experience, transit tip or recommendation...",
-      sendReviewBtn: "Submit Review",
+      reviewPlaceholder: "Note your experience, transit tip or recommendation...",
+      sendReviewBtn: "Save Note",
       likeBtn: "👍 Like",
       dislikeBtn: "👎 Dislike",
       heartBtn: "❤️ Heart",
@@ -287,28 +338,26 @@
       visitedModal: "✓ Visited (Green on Map)",
       ratePhoto10Title: "🏆 Rate this photo out of 10:",
       ratePhotoAvg: "Average: <strong>{avg} / 10</strong> ({count} votes)",
-      ratePhotoNone: "No ratings yet — be the first to vote!",
+      ratePhotoNone: "No rating yet.",
       scoreGiveBtn: "⭐ Rate (1-10)",
       albumTitleSuffix: "Photo Album",
-      albumDesc: "Collect your Istanbul shots, rate photos out of 10, and compete for seasonal prizes!",
+      albumDesc: "Collect your Istanbul shots and rate them out of 10. Photos are stored only on this device.",
       albumCountUnit: "Shots",
-      albumTotalPhotos: "{count} total shared photos",
-      albumLeadersTitle: "🏆 Top-Rated Photos of the Season (Prize Contenders)",
-      albumLeadersDesc: "Owners of the highest-rated photos out of 10 win periodic surprise rewards!",
-      becomeProBtn: "Join Pro League →",
+      albumTotalPhotos: "{count} photos on this device",
+      albumLeadersTitle: "🏆 Your Top-Rated Shots",
       albumAddTitle: "✨ Add a New Photo to Your Album",
       albumCaptionPlaceholder: "Where was this taken and how did it feel? (short note)",
       albumAddBtn: "Add to Album",
       myPhotosTab: "👤 My Photos",
-      allPhotosTab: "🖼️ All Shared",
+      allPhotosTab: "🖼️ All on This Device",
       deleteBtn: "Delete",
       albumEmptyMine: "No photos in your album yet",
-      albumEmptyAll: "No shared photos yet",
+      albumEmptyAll: "No photos yet",
       albumEmptyDesc: "Upload your first Istanbul photo using the form above or from any place card!",
       journalTitleSuffix: "Discovery Journal",
       journalGuestTitle: "Guest Discovery Journal",
-      journalGuestBio: "Sign in or create an explorer account to save your photos and reviews permanently.",
-      completedLabel: "%{pct} Complete",
+      journalGuestBio: "You are browsing as a guest. Create a profile on this device to add photos and notes.",
+      completedLabel: "{pct}% Complete",
       visitedOfTotal: "{visited} / {total} places visited",
       badgesTitle: "🏆 Explorer Badges",
       badgesHint: "Click any badge below to see how to earn it and track your progress:",
@@ -323,34 +372,87 @@
       noVisitedPlaces: "You haven't marked any place as \"Visited\" yet. Pick your first stop from Explore!",
       savedEventsTitle: "🎭 Saved Events",
       noSavedEvents: "Save concerts, exhibitions, or festivals from the Events tab.",
-      authTitle: "Pro Explorer Membership",
-      authLigBadge: "🏆 Prize League",
-      authDesc: "Create your Pro account or sign in to compete for <strong>seasonal top-rated photo prizes & surprises</strong>.",
-      activeAccount: "Active Account",
-      logoutBtn: "Sign Out",
-      quickSwitchLabel: "Quick Switch Accounts:",
-      tabCreatePro: "✨ Create Pro Account",
-      tabLogin: "🔑 Sign In",
-      regFullName: "Full Name *",
-      regName: "Explorer Username *",
-      regEmail: "Email Address (for prize notices) *",
-      regPhone: "Phone or @Instagram (optional)",
-      regPassword: "Set Password (optional)",
-      tierPro: "🏆 Pro Explorer (Prize & League Eligible)",
-      tierStandard: "🧭 Standard Explorer",
-      regBio: "Short bio (e.g. Architecture & street photographer)",
-      regOptIn: "I agree to receive notifications for top-rated photo prizes and surprises.",
+      authTitle: "Your Explorer Profile",
+      authDesc: "Your profile, visited places, notes and photos are stored <strong>only in this browser on this device</strong> and are never sent anywhere. Clearing your browser data deletes them too.",
+      activeAccount: "Active Profile",
+      logoutBtn: "Continue as Guest",
+      quickSwitchLabel: "Profiles on this device:",
+      regName: "Explorer name",
+      regBio: "Short bio (optional)",
       pickAvatar: "Choose Avatar:",
-      startProBtn: "Activate Pro Membership",
-      loginId: "Username or Email",
-      loginPass: "Password (if set)",
-      loginBtn: "Sign In",
+      createProfileBtn: "Create Profile",
       mapStatusVisited: "✓ Visited",
       mapStatusUnvisited: "○ Not Visited",
       mapDetailPhotoBtn: "Details & Photos",
       mapNoPlaces: "No places match this filter.",
       mapSideAsia: "Asia",
-      mapSideEurope: "Europe"
+      mapSideEurope: "Europe",
+      newProfileTitle: "Create a new profile",
+      guestTransferNote: "Places you marked as a guest move to your new profile.",
+      defaultBio: "Exploring Istanbul step by step.",
+      defaultCaption: "Explorer shot",
+      pctFormat: "{n}%",
+      skipLink: "Skip to content",
+      navLabel: "Main menu",
+      mNavLabel: "Mobile menu",
+      brandHomeLabel: "İstanbul'um home",
+      progressTitle: "Your overall Istanbul progress",
+      kitBtnLabel: "Istanbul Transit & City Kit",
+      themeBtnLabel: "Bosphorus Night / Day Mode",
+      searchLabel: "Search places",
+      clearSearch: "Clear search",
+      mapSearchLabel: "Search the map",
+      mapDistrictLabel: "Filter by district",
+      mapCategoryLabel: "Filter by category",
+      mapDistrictSearchLabel: "Search districts",
+      mapLayersLabel: "Map view",
+      locateMeTitle: "Show my location on the map",
+      toggleRegionsTitle: "Show/hide district areas",
+      resetMapTitle: "Show all of Istanbul",
+      closeLabel: "Close",
+      googleRatingLabel: "Google rating",
+      photoFileLabel: "Photo file",
+      photoCaptionLabel: "Photo caption",
+      reviewTextLabel: "Your note",
+      albumPlaceLabel: "Place",
+      starLabel: "{n} out of 5",
+      scoreLabel: "{n} out of 10",
+      photoDialogLabel: "Photo",
+      toastThemeDark: "🌙 Bosphorus Night mode enabled",
+      toastThemeLight: "☀️ Bosphorus Day mode enabled",
+      toastLang: "🌐 Switched to English",
+      toastVisitedOn: "🌿 \"{name}\" visited! Your map is turning green.",
+      toastVisitedOff: "\"{name}\" removed from visited places.",
+      toastEventOn: "📅 Event added to your plan!",
+      toastEventOff: "Event removed from your plan.",
+      toastRouteShown: "🗺️ \"{name}\" is now on the map!",
+      toastReviewAdded: "💬 Your note and rating are saved!",
+      toastPhotoAdded: "📸 Photo added to your album!",
+      toastPhotoRated: "🏆 You rated this photo {n}/10!",
+      toastPhotoDeleted: "🗑️ Photo removed from your album.",
+      toastWelcome: "👋 Welcome {name}! Your profile is ready on this device.",
+      toastGuest: "You are now browsing as a guest.",
+      toastProfileSwitched: "Profile switched.",
+      toastRegionsOn: "🌿 District areas shown",
+      toastRegionsOff: "🗺️ District areas hidden",
+      toastLocating: "📍 Finding your location...",
+      errNoGeolocation: "Your browser does not support location.",
+      errLocation: "Location permission was denied or your location is unavailable.",
+      errNameRequired: "Please enter an explorer name.",
+      errProfileForReview: "Create a profile first to add a note.",
+      errProfileForPhoto: "Create a profile first to add a photo.",
+      errProfileForRating: "Create a profile first to rate a photo.",
+      errReviewEmpty: "Please write your note.",
+      errPhotoNotSaved: "The photo could not be saved: this browser's storage is full. Delete a few photos from your album and try again.",
+      errReviewNotSaved: "Your note could not be saved: this browser's storage is full. Delete a few photos from your album and try again.",
+      errStorageFull: "⚠️ This change could not be saved: browser storage is full or disabled. It may be lost when you close the page.",
+      errFileRead: "The file could not be read.",
+      errImageInvalid: "This is not a valid image file.",
+      mapUnavailable: "The map could not be loaded. Check your connection and reload the page.",
+      mapYouAreHere: "📍 You are here",
+      mapSortedByDistance: "Places are sorted by distance.",
+      mapDiscovery: "Explored:",
+      mapRouteBanner: "🗺️ {name} ({count} stops)"
     }
   };
 
@@ -398,6 +500,8 @@
     }
   ];
 
+  const searchTextCache = new Map();
+
   window.AppI18n = {
     getLang: function () {
       return window.AppStore ? window.AppStore.getLang() : "tr";
@@ -408,10 +512,39 @@
       let str = (UI_STRINGS[lang] && UI_STRINGS[lang][key]) || UI_STRINGS.tr[key] || key;
       if (vars) {
         Object.entries(vars).forEach(([k, v]) => {
-          str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+          str = str.split(`{${k}}`).join(String(v));
         });
       }
       return str;
+    },
+
+    // Aramayı büyük/küçük harf ve Türkçe karakterlerden bağımsız yapar ("besiktas" → "Beşiktaş")
+    normalize: function (text) {
+      return String(text || "")
+        .replace(/[İIı]/g, "i")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    },
+
+    // Bir mekanın iki dildeki aranabilir metni (dil başına bir kez hesaplanır)
+    placeSearchText: function (p) {
+      const cacheKey = `${this.getLang()}:${p.id}`;
+      if (!searchTextCache.has(cacheKey)) {
+        const tp = this.tPlace(p);
+        const parts = [p, tp].flatMap((x) => [x.name, x.district, x.summary, x.transport, x.nearbyFood]);
+        parts.push(p.category, this.tCategory(p.category), p.isFree ? this.t("freeLabel") : "", ...p.tags);
+        searchTextCache.set(cacheKey, this.normalize(parts.join(" ")));
+      }
+      return searchTextCache.get(cacheKey);
+    },
+
+    pct: function (n) {
+      return this.t("pctFormat", { n });
+    },
+
+    tSide: function (side) {
+      return this.t(side === "Anadolu" ? "mapSideAsia" : "mapSideEurope");
     },
 
     tCategory: function (catId) {
@@ -517,7 +650,7 @@
         ...ov,
         hours: baseHours,
         priceNote: ov.priceNote || translatePriceNote(p.priceNote, p),
-        googleReviewSummary: ov.googleReviewSummary || ov.summary || p.googleReviewSummary
+        googleReviewSummary: ov.googleReviewSummary || ""
       };
     },
 
@@ -526,8 +659,7 @@
       if (this.getLang() === "en") {
         const enNotes = window.ISTANBUL_EN_GUIDE_NOTES || {};
         if (enNotes[p.id]) return enNotes[p.id];
-        const tp = this.tPlace(p);
-        return `${tp.name} is one of the defining cultural and historic landmarks of ${tp.district}, Istanbul. ${tp.summary} Visiting during ${tp.bestTime.toLowerCase()} lets you appreciate its architecture, local atmosphere, and surrounding neighborhood heritage at a relaxed pace.`;
+        return this.tPlace(p).summary;
       }
       if (window.ISTANBUL_GUIDE_NOTES && window.ISTANBUL_GUIDE_NOTES[p.id]) {
         return window.ISTANBUL_GUIDE_NOTES[p.id];
@@ -555,7 +687,10 @@
       const langBtn = document.getElementById("langToggleBtn");
       if (langBtn) {
         langBtn.textContent = lang === "tr" ? "EN" : "TR";
-        langBtn.title = lang === "tr" ? "Switch to English" : "Türkçeye Geç";
+        const label = lang === "tr" ? "Switch to English" : "Türkçeye geç";
+        langBtn.title = label;
+        langBtn.setAttribute("aria-label", label);
+        langBtn.lang = lang === "tr" ? "en" : "tr";
       }
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -569,6 +704,13 @@
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
         const key = el.getAttribute("data-i18n-placeholder");
         el.setAttribute("placeholder", this.t(key));
+      });
+
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+        el.title = this.t(el.getAttribute("data-i18n-title"));
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        el.setAttribute("aria-label", this.t(el.getAttribute("data-i18n-aria")));
       });
 
       // Translate City Kit cards if EN, or restore TR from data-tr

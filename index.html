@@ -5,19 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>İstanbul'um — Cebindeki Şehir & Keşif Rehberi</title>
   <meta name="description" content="İstanbul'un en seçkin mekanları, gizli sokakları, meşhur lezzetleri, etkinlik takvimi ve gezdikçe yeşillenen etkileşimli keşif haritası." />
+  <link rel="canonical" href="https://eneslioon.github.io/istanbulum-rehber/" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="İstanbul'um" />
+  <meta property="og:title" content="İstanbul'um — Cebindeki Şehir & Keşif Rehberi" />
+  <meta property="og:description" content="39 ilçede 266 mekan, etkinlik takvimi, hazır rotalar ve gezdikçe yeşillenen keşif haritası." />
+  <meta property="og:url" content="https://eneslioon.github.io/istanbulum-rehber/" />
+  <meta property="og:image" content="https://eneslioon.github.io/istanbulum-rehber/assets/places/fatih-ayasofya.jpg" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
+  <a class="skip-link" href="#mainContent" data-i18n="skipLink">İçeriğe geç</a>
   <!-- Üst Navigasyon -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="brandHome" role="button" tabindex="0">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="İstanbul'um ana sayfa" data-i18n-aria="brandHomeLabel">
         <div class="brand-emblem" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
@@ -32,55 +43,55 @@
         </div>
       </div>
 
-      <nav class="desktop-nav" aria-label="Ana Menü">
+      <nav class="desktop-nav" aria-label="Ana menü" data-i18n-aria="navLabel">
         <button class="nav-btn active" data-tab="explore">
-          <span class="nav-icon">🧭</span> <span data-i18n="navExplore">Keşfet</span>
+          <span class="nav-icon" aria-hidden="true">🧭</span> <span data-i18n="navExplore">Keşfet</span>
         </button>
         <button class="nav-btn" data-tab="map">
-          <span class="nav-icon">🗺️</span> <span data-i18n="navMap">Yeşillenen Harita</span>
+          <span class="nav-icon" aria-hidden="true">🗺️</span> <span data-i18n="navMap">Yeşillenen Harita</span>
         </button>
         <button class="nav-btn" data-tab="events">
-          <span class="nav-icon">🎭</span> <span data-i18n="navEvents">Etkinlikler</span>
+          <span class="nav-icon" aria-hidden="true">🎭</span> <span data-i18n="navEvents">Etkinlikler</span>
         </button>
         <button class="nav-btn" data-tab="routes">
-          <span class="nav-icon">🚶</span> <span data-i18n="navRoutes">Hazır Rotalar</span>
+          <span class="nav-icon" aria-hidden="true">🚶</span> <span data-i18n="navRoutes">Hazır Rotalar</span>
         </button>
         <button class="nav-btn" data-tab="album">
-          <span class="nav-icon">📸</span> <span data-i18n="navAlbum">Fotoğraf Albümüm</span>
+          <span class="nav-icon" aria-hidden="true">📸</span> <span data-i18n="navAlbum">Fotoğraf Albümüm</span>
         </button>
         <button class="nav-btn" data-tab="journal">
-          <span class="nav-icon">📖</span> <span data-i18n="navJournal">Günlüğüm</span>
+          <span class="nav-icon" aria-hidden="true">📖</span> <span data-i18n="navJournal">Günlüğüm</span>
         </button>
       </nav>
 
       <div class="topbar-actions">
-        <div class="progress-pill" id="headerProgressPill" title="Toplam İstanbul Keşif İlerlemen">
+        <div class="progress-pill" id="headerProgressPill" title="Toplam İstanbul keşif ilerlemen" data-i18n-title="progressTitle">
           <span class="progress-dot"></span>
           <span id="headerProgressText">0/0 Gezildi</span>
         </div>
 
-        <button class="icon-btn" id="langToggleBtn" title="Switch to English" aria-label="Dil / Language" style="font-weight:800;font-size:0.78rem;">
+        <button class="icon-btn" id="langToggleBtn" title="Switch to English" aria-label="Switch to English" lang="en" style="font-weight:800;font-size:0.78rem;">
           EN
         </button>
 
-        <button class="icon-btn" id="cityKitBtn" data-tab="kit" title="İstanbul Pratik Ulaşım & Şehir Kiti" aria-label="İstanbul Bilgi Kartları">
+        <button class="icon-btn" id="cityKitBtn" data-tab="kit" title="İstanbul Pratik Ulaşım & Şehir Kiti" aria-label="İstanbul Pratik Ulaşım & Şehir Kiti" data-i18n-title="kitBtnLabel" data-i18n-aria="kitBtnLabel">
           <span>🚇</span>
         </button>
 
-        <button class="icon-btn" id="themeToggleBtn" title="Boğaz Gecesi / Gündüz Modu" aria-label="Tema Değiştir">
+        <button class="icon-btn" id="themeToggleBtn" title="Boğaz Gecesi / Gündüz Modu" aria-label="Boğaz Gecesi / Gündüz Modu" data-i18n-title="themeBtnLabel" data-i18n-aria="themeBtnLabel">
           <span id="themeIcon">🌙</span>
         </button>
 
         <button class="user-btn" id="authTriggerBtn">
           <span class="user-avatar" id="headerAvatar">👤</span>
-          <span class="user-name" id="headerUserName">Giriş Yap</span>
+          <span class="user-name" id="headerUserName">Profil</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Ana İçerik -->
-  <main class="main-container">
+  <main class="main-container" id="mainContent" tabindex="-1">
     <!-- TAB 1: KEŞFET -->
     <section class="tab-panel active" id="tab-explore">
       <!-- Hero Banner -->
@@ -90,7 +101,7 @@
           <h1 class="hero-title" data-i18n="heroTitle">İstanbul'u Bir Turist Gibi Değil, Bir Kaşif Gibi Yaşa</h1>
           <p class="hero-desc" data-i18n-html="heroDesc">
             Tarihi yapılar, gizli kütüphaneler, meşhur sokaklar, yerel lezzetler ve ulaşım tüyoları tek yerde.
-            Gittiğin yerleri <strong>"Gezdim"</strong> olarak işaretle, haritanı yeşillendir, fotoğraf ve yorumlarınla deneyimlerini paylaş!
+            Gittiğin yerleri <strong>"Gezdim"</strong> olarak işaretle, haritanı yeşillendir, fotoğraf ve notlarınla deneyimlerini kaydet!
           </p>
           <div class="hero-stats" id="heroStats"></div>
         </div>
@@ -112,8 +123,8 @@
         <div class="search-row">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Mekan, sokak, yemek, metro durağı veya ilçe ara... (örn: Balat, boza, ücretsiz)" />
-            <button class="clear-search hidden" id="clearSearchBtn" aria-label="Aramayı temizle">✕</button>
+            <input type="text" id="searchInput" aria-label="Mekan ara" data-i18n-aria="searchLabel" data-i18n-placeholder="searchPlaceholder" placeholder="Mekan, sokak, yemek, metro durağı veya ilçe ara... (örn: Balat, boza, ücretsiz)" />
+            <button class="clear-search hidden" id="clearSearchBtn" aria-label="Aramayı temizle" data-i18n-aria="clearSearch">✕</button>
           </div>
           <div class="quick-toggles">
             <button class="toggle-chip" id="filterFreeBtn" data-i18n="filterFree">🎟️ Sadece Ücretsiz</button>
@@ -137,13 +148,13 @@
 
       <!-- Sonuç Özeti & Sıralama -->
       <div class="results-header">
-        <div class="results-count" id="resultsCount">0 mekan listeleniyor</div>
+        <div class="results-count" id="resultsCount" role="status">0 mekan listeleniyor</div>
         <div class="sort-wrap">
           <label for="sortSelect" data-i18n="sortLabel">Sırala:</label>
           <select id="sortSelect">
             <option value="featured" data-i18n="sortFeatured">Öne Çıkanlar</option>
             <option value="rating" data-i18n="sortRating">Google Puanı (Yüksek → Düşük)</option>
-            <option value="community" data-i18n="sortVisitor">Ziyaretçi Oyu</option>
+            <option value="community" data-i18n="sortVisitor">Kendi Puanım</option>
             <option value="unvisited" data-i18n="sortUnvisited">Önce Gezmediklerim</option>
           </select>
         </div>
@@ -212,7 +223,7 @@
           <div class="map-sidebar-head">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <h2 data-i18n="mapSidebarTitle">🗺️ İstanbul Haritası</h2>
-              <span class="badge badge-free" id="mapGlobalBadge">0/188</span>
+              <span class="badge badge-free" id="mapGlobalBadge">0/0</span>
             </div>
             <div class="dp-bar" style="margin-top:0.45rem;">
               <div class="dp-fill" id="mapGlobalFill" style="width:0%"></div>
@@ -225,10 +236,10 @@
           </div>
 
           <div class="map-filters">
-            <select id="mapDistrictFilter">
+            <select id="mapDistrictFilter" aria-label="İlçeye göre filtrele" data-i18n-aria="mapDistrictLabel">
               <option value="all" data-i18n="mapAllDistricts">Tüm İlçeler (39)</option>
             </select>
-            <select id="mapCategoryFilter">
+            <select id="mapCategoryFilter" aria-label="Kategoriye göre filtrele" data-i18n-aria="mapCategoryLabel">
               <option value="all" data-i18n="mapAllCategories">Tüm Kategoriler</option>
             </select>
           </div>
@@ -238,7 +249,7 @@
           </div>
 
           <div id="mapDistrictsPanel" class="map-sidebar-panel hidden">
-            <input type="text" id="mapDistrictSearch" class="ms-search" data-i18n-placeholder="mapDistrictSearch" placeholder="İlçe ara (örn: Kadıköy, Beşiktaş)..." />
+            <input type="text" id="mapDistrictSearch" aria-label="İlçe ara" data-i18n-aria="mapDistrictSearchLabel" class="ms-search" data-i18n-placeholder="mapDistrictSearch" placeholder="İlçe ara (örn: Kadıköy, Beşiktaş)..." />
             <div class="district-progress-list" id="districtProgressList"></div>
           </div>
         </aside>
@@ -247,8 +258,8 @@
           <div class="map-floating-bar">
             <div class="map-search-box">
               <span>🔍</span>
-              <input type="text" id="mapSearchInput" data-i18n-placeholder="mapSearchPlaceholder" placeholder="Haritada mekan, sokak, yemek ara..." />
-              <button class="clear-search hidden" id="clearMapSearchBtn" aria-label="Temizle">✕</button>
+              <input type="text" id="mapSearchInput" aria-label="Haritada ara" data-i18n-aria="mapSearchLabel" data-i18n-placeholder="mapSearchPlaceholder" placeholder="Haritada mekan, sokak, yemek ara..." />
+              <button class="clear-search hidden" id="clearMapSearchBtn" aria-label="Aramayı temizle" data-i18n-aria="clearSearch">✕</button>
             </div>
             <div class="map-quick-pills">
               <button class="mpill" id="mapFreeBtn" data-i18n="mapFree">🎟️ Ücretsiz</button>
@@ -256,14 +267,14 @@
               <button class="mpill" id="mapVisitedBtn" data-i18n="mapVisited">✓ Gezdiklerim</button>
             </div>
             <div class="map-util-btns">
-              <button class="btn btn-sm btn-primary" id="locateMeBtn" data-i18n="locateMe" title="Konumumu Haritada Göster">📍 Konumum</button>
-              <button class="btn btn-sm btn-emerald-outline active" id="toggleRegionsBtn" data-i18n="toggleRegions" title="İlçe Yeşillenme Halelerini Göster/Gizle">🌿 Bölgeler</button>
-              <button class="btn btn-sm btn-ghost" id="resetMapViewBtn" data-i18n="resetMap" title="Tüm İstanbul'u Göster">🧭 İstanbul</button>
+              <button class="btn btn-sm btn-primary" id="locateMeBtn" data-i18n="locateMe" title="Konumumu haritada göster" data-i18n-title="locateMeTitle">📍 Konumum</button>
+              <button class="btn btn-sm btn-emerald-outline active" id="toggleRegionsBtn" data-i18n="toggleRegions" title="İlçe yeşillenme alanlarını göster/gizle" data-i18n-title="toggleRegionsTitle">🌿 Bölgeler</button>
+              <button class="btn btn-sm btn-ghost" id="resetMapViewBtn" data-i18n="resetMap" title="Tüm İstanbul'u göster" data-i18n-title="resetMapTitle">🧭 İstanbul</button>
             </div>
           </div>
 
           <!-- Harita Katmanı Seçici (Sağ Alt) -->
-          <div class="map-layer-switcher" id="mapLayerSwitcher" title="Harita Görünümü">
+          <div class="map-layer-switcher" id="mapLayerSwitcher" role="group" aria-label="Harita görünümü" data-i18n-aria="mapLayersLabel">
             <button class="layer-btn active" data-layer="osm" data-i18n="layerStreet">🗺️ Sokak</button>
             <button class="layer-btn" data-layer="clean" data-i18n="layerClean">✨ Sade</button>
             <button class="layer-btn" data-layer="sat" data-i18n="layerSat">🛰️ Uydu</button>
@@ -322,7 +333,7 @@
   </main>
 
   <!-- Mobil Alt Menü -->
-  <nav class="mobile-nav" aria-label="Mobil Menü">
+  <nav class="mobile-nav" aria-label="Mobil menü" data-i18n-aria="mNavLabel">
     <button class="mobile-nav-btn active" data-tab="explore"><span>🧭</span><small data-i18n="mNavExplore">Keşfet</small></button>
     <button class="mobile-nav-btn" data-tab="map"><span>🗺️</span><small data-i18n="mNavMap">Harita</small></button>
     <button class="mobile-nav-btn" data-tab="events"><span>🎭</span><small data-i18n="mNavEvents">Etkinlik</small></button>
@@ -332,37 +343,36 @@
   </nav>
 
   <!-- Mekan Detay Modalı -->
-  <div class="modal-backdrop hidden" id="placeModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-backdrop hidden" id="placeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="placeModalTitle">
     <div class="modal-card place-modal" id="placeModalContent"></div>
   </div>
 
-  <!-- Üyelik / Giriş Modalı -->
-  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true">
+  <!-- Yerel Profil Modalı -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card auth-modal" id="authModalContent"></div>
   </div>
 
   <!-- Fotoğraf İnceleme (Lightbox) Modalı -->
-  <div class="modal-backdrop hidden" id="photoModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-backdrop hidden" id="photoModalBackdrop" role="dialog" aria-modal="true" aria-label="Fotoğraf" data-i18n-aria="photoDialogLabel">
     <div class="modal-card photo-modal" id="photoModalContent"></div>
   </div>
 
   <!-- Toast Bildirim -->
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Scriptler (file:// ve http:// ile tam uyumlu sıralı yükleme) -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-  <script src="data/districts.js"></script>
-  <script src="data/district-boundaries.js"></script>
-  <script src="data/places.js"></script>
-  <script src="data/guide-notes.js"></script>
-  <script src="data/events.js"></script>
-  <script src="data/routes.js"></script>
-  <script src="data/i18n-en.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="data/districts.js"></script>
+  <script defer src="data/district-boundaries.js"></script>
+  <script defer src="data/places.js"></script>
+  <script defer src="data/guide-notes.js"></script>
+  <script defer src="data/events.js"></script>
+  <script defer src="data/routes.js"></script>
+  <script defer src="data/i18n-en.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
