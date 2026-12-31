@@ -1,4 +1,4 @@
-﻿// İstanbul Keşif Rehberi — 8 Ana İlçede 48 Seçkin Mekan, Sokak, Kütüphane ve Lezzet Noktası
+// İstanbul Keşif Rehberi — 39 İlçede 266 Seçkin Mekan, Sokak, Kütüphane ve Lezzet Noktası
 
 window.ISTANBUL_PLACES = [
   // ======================== 1. FATİH (TARİHİ YARIMADA) ========================

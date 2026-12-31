@@ -11,7 +11,7 @@ window.ISTANBUL_EVENTS = [
     priceNote: "Gece seansı bileti (Kültür A.Ş.)",
     transport: "T1 Tramvay 'Sultanahmet' durağından 2 dk yürüme.",
     description: "Işık enstalasyonları ve klasik müzik eşliğinde 1.500 yıllık sarnıcın mistik gece atmosferini deneyimleyin.",
-    placeId: "fatih-ayasofya"
+    placeId: "fatih-yerebatan-sarnici"
   },
   {
     id: "ev-pera-uzun-cuma",
